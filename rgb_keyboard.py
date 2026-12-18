@@ -9,6 +9,7 @@ directory = Path("/sys/class/hidraw")
 
 def list_devices():
     hidraw = []
+    devices_list = []
     for hidraw_folder in directory.glob("hidraw*"):
         # hidraw.append(hidraw_folder)
         # print(hidraw_folder.name)
@@ -16,10 +17,13 @@ def list_devices():
         for subfolder in new_directory.glob("device"):
             print(subfolder)
             hidraw.append(subfolder)
+            device_info = subfolder / "uevent" 
+            devices_list.append(device_info.read_text().splitlines())
+    return devices_list  
 
-    return hidraw  
 
 
 
-
-list_devices()
+x = list_devices()
+for dev in x:
+    print(dev)
