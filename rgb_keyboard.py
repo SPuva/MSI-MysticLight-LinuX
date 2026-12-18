@@ -7,23 +7,31 @@ from pathlib import Path
 
 directory = Path("/sys/class/hidraw")
 
-def list_devices():
-    hidraw = []
-    devices_list = []
+def list_devices() -> dict[str, list[str]]:
+    """This function finds all the hidraw subfolders and looks for the 
+     information of different HID devices that are connected, whose info 
+     is in the uevent file. 
+      Returns
+      --------
+      devices_list (list[str]): list with the information of the HID devices
+     """
+
+    device_dict = {}
     for hidraw_folder in directory.glob("hidraw*"):
-        # hidraw.append(hidraw_folder)
-        # print(hidraw_folder.name)
         new_directory = Path(hidraw_folder)
+        device_list =[]
         for subfolder in new_directory.glob("device"):
-            print(subfolder)
-            hidraw.append(subfolder)
+            # print(subfolder)
             device_info = subfolder / "uevent" 
-            devices_list.append(device_info.read_text().splitlines())
-    return devices_list  
+            device_list.append(device_info.read_text().splitlines())
+        device_dict[hidraw_folder.name] = [device_list]    
+    return device_dict 
 
 
 
 
 x = list_devices()
-for dev in x:
-    print(dev)
+
+for key, values in x.items():
+    print(len(x))
+    print(key, values)
