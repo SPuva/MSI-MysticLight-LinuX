@@ -29,10 +29,9 @@ def list_devices() -> dict[str, list[str]]:
 
 def find_device(hidraw_dict:dict[str, list[str]]):
     for group in hidraw_dict.values():
-        item_list = []
-        for dev in group:
-            print("\n")
-            print(dev)
+        if group[2] == 'HID_NAME=MSI MysticLight MS-1563 v0001':
+            print("Found")
+            return(group[1])
 
 
 
