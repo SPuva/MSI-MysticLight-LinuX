@@ -42,8 +42,8 @@ def find_device(hidraw_dict:dict[str, list[str]]) -> str:
     """
     for group in hidraw_dict.values():
         if group[2] == 'HID_NAME=MSI MysticLight MS-1563 v0001':
-            print("Found")
             return(group[1])
+    raise SystemExit("No compatible device found. Sorry")    
 
 
 
