@@ -49,7 +49,18 @@ def find_device(hidraw_dict:dict[str, list[str]]) -> str:
     raise SystemExit("No compatible device found. Sorry")    
 
 
-def color_to_hex(color:str):
+def color_to_hex(color:str) -> str:
+    """This function relates the name of a colour with its
+    RGB in hexadecimal conversion.
+    Parameters
+    ----------
+    color (str): name of the color.
+
+    Returns
+    --------
+    rgb (str): color in hex.
+    """
+    
     if color == "magenta":
         rgb = bytes.fromhex("FF0000")
     elif color == "yellow":
