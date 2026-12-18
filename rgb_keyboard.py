@@ -27,7 +27,19 @@ def list_devices() -> dict[str, list[str]]:
     return device_dict 
 
 
-def find_device(hidraw_dict:dict[str, list[str]]):
+def find_device(hidraw_dict:dict[str, list[str]]) -> str:
+    """Locates the HID_ID of the device by looking for the HID NAME in
+    the devices list.
+    Parameters
+    -----------
+    hidraw_dict (dict[str, list[str]]): Dictionary with all the HID elements
+    connected.
+    
+    Returns
+    -------
+    str: HID_ID of the device to set up.
+
+    """
     for group in hidraw_dict.values():
         if group[2] == 'HID_NAME=MSI MysticLight MS-1563 v0001':
             print("Found")
@@ -37,7 +49,7 @@ def find_device(hidraw_dict:dict[str, list[str]]):
 
 
 x = list_devices()
-find_device(x)
+print(find_device(x))
 
 for key, values in x.items():
     #print(len(x))
