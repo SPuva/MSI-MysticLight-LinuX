@@ -17,6 +17,7 @@ def list_devices() -> dict[str, list[str]]:
      """
 
     device_dict = {}
+
     for hidraw_folder in directory.glob("hidraw*"):
         new_directory = Path(hidraw_folder)
         device_list =[]
@@ -24,6 +25,7 @@ def list_devices() -> dict[str, list[str]]:
             device_info = subfolder / "uevent" 
             device_list=device_info.read_text().splitlines()
         device_dict[hidraw_folder.name] = device_list   
+
     return device_dict 
 
 
@@ -38,14 +40,28 @@ def find_device(hidraw_dict:dict[str, list[str]]) -> str:
     Returns
     -------
     str: HID_ID of the device to set up.
-
     """
+
     for group in hidraw_dict.values():
         if group[2] == 'HID_NAME=MSI MysticLight MS-1563 v0001':
             return(group[1])
+        
     raise SystemExit("No compatible device found. Sorry")    
 
 
+def color_to_hex(color:str):
+    if color == "magenta":
+        rgb = bytes.fromhex("FF0000")
+    elif color == "yellow":
+        rgb = bytes.fromhex("000000")
+    elif color == "green":
+        rgb = bytes.fromhex("00FF00")
+    elif color == "blue":
+        rgb = bytes.fromhex("0000FF")
+    else:
+        raise ValueError("Invalid Color")
+    return rgb
+                
 
 
 x = list_devices()
