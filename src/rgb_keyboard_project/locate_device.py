@@ -35,7 +35,7 @@ def list_devices() -> dict[str, list[str]]:
     return device_dict
 
 
-def find_device(hidraw_dict: dict[str, list[str]]) -> list[dict[str]]:
+def find_device(hidraw_dict: dict[str, list[str]]) -> dict[str, list[str]]:
     """Locates the HID_ID of the device by looking for the HID NAME in
     the devices list.
     Raises an error if there is more than one device or none and
@@ -80,8 +80,8 @@ def extract_pic_vid(pid_vid: str) -> tuple[int, int]:
     """
     split_1 = pid_vid.split("=")[1]
     split_2 = split_1.split(":")
-    vid = int(split_2[1])
-    pid = int(split_2[2])
+    vid = int(split_2[1], 16)
+    pid = int(split_2[2], 16)
     return vid, pid
 
 
@@ -95,7 +95,7 @@ def get_vid_pid(device_dict: dict[list[str]]) -> tuple[int, int]:
 
     Returns
     -------
-    vid(int): VendorID of the device
+    vid (int): VendorID of the device
     pid (int): ProductID of the device
     """
     device_info = list(device_dict.values())
@@ -105,6 +105,7 @@ def get_vid_pid(device_dict: dict[list[str]]) -> tuple[int, int]:
         if item.startswith("HID_ID="):
             vid, pid = extract_pic_vid(item)
             return vid, pid
+    raise  ValueError("HID_ID missing from the retrieved infomation")
 
 
 def get_location(device_dict: dict[str, list[str]]) -> str:
