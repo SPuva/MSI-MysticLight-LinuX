@@ -1,4 +1,5 @@
 """Translates a colour into its hexadecimal form""" 
+import random
 
 # -------------------Variables------------------------------------#
 COLORS = {
@@ -14,9 +15,11 @@ COLORS = {
     "pink":    "FF69B4",
     "off":     "000000",
 }
+
+HEX_NUMS = ['1','2','3','4','5','6','7','8','9','A','B','C','D','E','F']
 #-------------------------------------------------------------------#
 
-def color_to_hex(color:str) -> str:
+def color_to_hex(color:str) -> bytes:
     """This function relates the name of a colour with its
     RGB in hexadecimal conversion.
     Parameters
@@ -27,12 +30,24 @@ def color_to_hex(color:str) -> str:
     --------
     rgb (str): color in hex.
     """
-    
-    if color in COLORS:
+
+    if color.lower() in COLORS:
         rgb = COLORS[color]
+        rgb = bytes.fromhex(rgb)    
     else:
         raise ValueError("Invalid Color")
     return rgb
+
+
+def random_color() -> bytes:
+    color = str()
+    for i in range(6):
+        color = color + random.choice(HEX_NUMS)
+    color = bytes.fromhex(color)    
+    return color
+
+
+
 
                 
 
