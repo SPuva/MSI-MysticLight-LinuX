@@ -1,7 +1,7 @@
 from pathlib import Path
 
 from rgb_keyboard_project.locate_device import location_ID_device
-from rgb_keyboard_project.colours import color_to_hex, random_color
+from rgb_keyboard_project.colours import colour_to_rgb, random_colour
 
 
 
@@ -27,7 +27,7 @@ def path_to_device(location:str) -> Path:
 
 
 
-print(color_to_hex("magenta"))
+print(colour_to_rgb("magenta"))
 
 location, hid_id = location_ID_device()
 
@@ -37,7 +37,7 @@ device =path_to_device(location)
 
 print(device.is_char_device())
 
-print(random_color())
+print(random_colour())
 
 with device.open("r+b", buffering=0) as dev:
     print(dev)
