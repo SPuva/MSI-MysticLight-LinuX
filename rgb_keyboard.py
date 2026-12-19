@@ -34,7 +34,7 @@ def list_devices() -> dict[str, list[str]]:
     return device_dict 
 
 
-def find_device(hidraw_dict:dict[str, list[str]]) -> list[str]:
+def find_device(hidraw_dict:dict[str, list[str]]) -> list[dict[str]]:
     """Locates the HID_ID of the device by looking for the HID NAME in
     the devices list. 
     Raises an error if there is more than one device or none and
@@ -49,11 +49,13 @@ def find_device(hidraw_dict:dict[str, list[str]]) -> list[str]:
     mysctic_devices (list[str]): HID_ID of the device to set up.
     """
     mystic_devices = []
+    dic_myst = {}
 
     for location, properties in hidraw_dict.items():
         for prop in properties:
             if (prop.startswith("HID_NAME="))and ("MysticLight" in prop):
-                mystic_devices.append(properties)
+                dic_myst[location] = properties
+                mystic_devices.append(dic_myst)
 
     if len(mystic_devices) == 0:
         raise SystemExit("No compatible device found. Sorry")
@@ -63,7 +65,7 @@ def find_device(hidraw_dict:dict[str, list[str]]) -> list[str]:
     return mystic_devices[0]
 
 
-def get_vid_pid(device_info:list[str]) -> str:
+def get_vid_pid(device_dict:dict[list[str]]) -> str:
     """This function extract the HID_ID, the VID and PID of the device
     information.
     Parameters
@@ -75,10 +77,17 @@ def get_vid_pid(device_info:list[str]) -> str:
     -------
     item (str): the information related to HID_ID
     """
+    device_info = list(device_dict.values())
+    device_info = device_info[0]
 
     for item in device_info:
         if item.startswith("HID_ID="):
             return item
+
+
+def get_location(device_dict: dict[list[str]]) -> str:
+    loc =list(device_dict.keys())[0]  
+    return loc
 
 
 
@@ -110,6 +119,7 @@ def color_to_hex(color:str) -> str:
 
 x = list_devices()
 print(get_vid_pid((find_device(x))))
+print(get_location(find_device(x)))
 
 
 for key, values in x.items():
