@@ -19,7 +19,7 @@ def path_to_device(location: str) -> Path:
     loc_device = Path("/dev") / location
     if not loc_device.is_char_device():
         raise ValueError(f"{loc_device} is not a character device")
-    print(loc_device.name)
+    # print(loc_device.name)
 
     return loc_device
 
