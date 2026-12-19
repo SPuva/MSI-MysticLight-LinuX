@@ -8,7 +8,7 @@ from pathlib import Path
 # -------------------- Variables -----------------------------#
 
 directory = Path("/sys/class/hidraw")
-keyboard_name = 'HID_NAME=MSI MysticLight MS-1563 v0001'
+# keyboard_name = 'HID_NAME=MSI MysticLight MS-1563 v0001'
 
 #-------------------------------------------------------------#
 
@@ -48,7 +48,7 @@ def find_device(hidraw_dict:dict[str, list[str]]) -> str:
     """
 
     for group in hidraw_dict.values():
-        if group[2] == keyboard_name:
+        if "MysticLight" in str(group[2]):
             return(group[1])
         
     raise SystemExit("No compatible device found. Sorry")    
