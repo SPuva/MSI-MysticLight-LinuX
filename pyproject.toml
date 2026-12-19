@@ -1,0 +1,17 @@
+[project]
+name = "rgb-keyboard-project"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "S", email = "sara.porta.etssam@student.uva.nl" }
+]
+requires-python = ">=3.14"
+dependencies = []
+
+[project.scripts]
+rgb-keyboard-project = "rgb_keyboard_project:main"
+
+[build-system]
+requires = ["uv_build>=0.14.0,<0.15.0"]
+build-backend = "uv_build"
