@@ -2,7 +2,7 @@
 
 import click
 
-from rgb_keyboard_project.protocol_message import MAX_COLOURS
+from rgb_keyboard_project.protocol_message import (MAX_COLOURS, MAX_BRIGHTNESS, MAX_SPEED, MAX_MODE)
 from rgb_keyboard_project.rgb_keyboard import msi_keyboard
 
 
@@ -11,20 +11,20 @@ from rgb_keyboard_project.rgb_keyboard import msi_keyboard
     "--brightness",
     "-b",
     help="Level of brightness",
-    type=click.IntRange(0, 10),
+    type=click.IntRange(0, MAX_BRIGHTNESS),
     default=10,
 )
 @click.option(
     "--lightmode",
     "-l",
-    type=click.IntRange(0, 6),
+    type=click.IntRange(0, MAX_MODE),
     help="The mode of the light",
     default=5,
 )
 @click.option(
     "--speed",
     "-s",
-    type=click.IntRange(0, 2),
+    type=click.IntRange(0, MAX_SPEED),
     default=1,
     help="Speed at which the colour changes",
 )
