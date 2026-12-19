@@ -24,7 +24,7 @@ def msi_keyboard(
 ) -> None:
 
     color_bytes = color_list_rgb(colors)
-    loc_path, id_device = location_ID_device()
+    loc_path, vid, pid = location_ID_device()
     message = create_message(lighting_mode, speed, brightness, color_bytes)
 
     keyboard_set(loc_path, message)

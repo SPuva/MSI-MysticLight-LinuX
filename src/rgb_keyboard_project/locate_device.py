@@ -67,7 +67,15 @@ def find_device(hidraw_dict: dict[str, list[str]]) -> list[dict[str]]:
     return mystic_devices[0]
 
 
-def get_vid_pid(device_dict: dict[list[str]]) -> str:
+def extract_pic_vid(pid_vid:str) -> tuple[str, str]:
+    split_1 = pid_vid.split("=")[1]
+    split_2 = split_1.split(":")
+    vid = split_2[1]
+    pid = split_2[2]
+    return vid, pid
+
+
+def get_vid_pid(device_dict: dict[list[str]]) -> tuple[str, str]:
     """This function extract the HID_ID, the VID and PID of the device
     information.
     Parameters
@@ -77,14 +85,16 @@ def get_vid_pid(device_dict: dict[list[str]]) -> str:
 
     Returns
     -------
-    item (str): the information related to HID_ID
+    vid(str): VendorID of the device
+    pid (str): ProductID of the device
     """
     device_info = list(device_dict.values())
     device_info = device_info[0]
 
     for item in device_info:
         if item.startswith("HID_ID="):
-            return item
+            vid, pid = extract_pic_vid(item)
+            return vid, pid
 
 
 def get_location(device_dict: dict[str, list[str]]) -> str:
@@ -123,7 +133,7 @@ def path_to_device(location: str) -> Path:
     return loc_device
 
 
-def location_ID_device() -> tuple[str, Path]:
+def location_ID_device() -> tuple[Path, str, str]:
     """This function locates the device extracts its location PID and VID
     Returns
     -------
@@ -132,7 +142,7 @@ def location_ID_device() -> tuple[str, Path]:
     """
     devices = list_devices()
     device_info = find_device(devices)
-    id_device = get_vid_pid(device_info)
+    vid, pid = get_vid_pid(device_info)
     location = get_location(device_info)
     location_path = path_to_device(location)
-    return location_path, id_device
+    return location_path, vid, pid
