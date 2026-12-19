@@ -22,6 +22,18 @@ def create_message(lighting_mode:int, speed:int, brightness:int,
     -------
     report (bytearray): Array with 64 bits containing the message 
     """
+    if lighting_mode < 0 or lighting_mode > MAX_MODE:
+        raise ValueError(f"Lighting mode needs a value between 0 and {MAX_MODE}")
+
+    if speed < 0 or speed > MAX_SPEED:
+        raise ValueError(f"Speed nees a value between 0 and {MAX_SPEED}")
+
+    if brightness < 0 or brightness > MAX_BRIGHTNESS:
+        raise ValueError(f"Brightness must be in between 0 and {MAX_BRIGHTNESS}")
+
+    if len(colours) < 1 or len(colours) > MAX_COLOURS:
+        raise ValueError(f"At least one coulour and no more than {MAX_COLOURS}")
+    
     report = bytearray(64)
     report[0] = 2
     report[2] = lighting_mode
@@ -31,7 +43,7 @@ def create_message(lighting_mode:int, speed:int, brightness:int,
 
     count = 6
     for colour in colours:
-        report[count: count+3] = coloir
+        report[count: count+3] = colour
         count += 3
     return report    
 
