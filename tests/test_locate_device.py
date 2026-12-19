@@ -1,0 +1,58 @@
+import pytest
+
+from rgb_keyboard_project.locate_device import (
+    find_device,
+    get_vid_pid,
+    get_location,
+)
+
+
+DEVICES = {
+    "hidraw0": [
+        "DRIVER=hid-generic",
+        "HID_ID=0003:00001234:00005678",
+        "HID_NAME=Generic Mouse",
+    ],
+    "hidraw1": [
+        "DRIVER=hid-generic",
+        "HID_ID=0003:00001462:00001563",
+        "HID_NAME=MSI MysticLight MS-1563 v0001",
+    ],
+}
+
+
+def test_find_device():
+    device = find_device(DEVICES)
+
+    assert device == {"hidraw1": DEVICES["hidraw1"]}
+
+
+def test_vid_pid():
+    device = find_device(DEVICES)
+
+    assert get_vid_pid(device) == "HID_ID=0003:00001462:00001563"
+
+def test_location():
+    device = find_device(DEVICES)
+
+    assert get_location(device) == "hidraw1"
+
+def test_no_devices():
+    with pytest.raises(SystemExit):
+        find_device({})
+
+
+def test_incompatible_device():
+    devices = {"hidraw0": DEVICES["hidraw0"]}
+
+    with pytest.raises(SystemExit):
+        find_device(devices)
+
+def test_multiple_devices():
+    devices = {
+        "hidraw1": DEVICES["hidraw1"],
+        "hidraw2": DEVICES["hidraw1"],
+    }
+
+    with pytest.raises(SystemExit):
+        find_device(devices)

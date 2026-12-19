@@ -42,7 +42,7 @@ def colour_to_rgb(colour:str) -> bytes:
 def random_colour() -> bytes:
     colour = str()
     for _ in range(6):
-        colour = colour + random.choice(HEX_NUMS)
+        colour += random.choice(HEX_NUMS)
     colour = bytes.fromhex(colour)    
     return colour
 
