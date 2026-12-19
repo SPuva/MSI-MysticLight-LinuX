@@ -5,7 +5,12 @@ from pathlib import Path
 # Linux kernel interface for keyboards, mice, hardware controllers
 # where the keyboard RGB is located
 
+# -------------------- Variables -----------------------------#
+
 directory = Path("/sys/class/hidraw")
+keyboard_name = 'HID_NAME=MSI MysticLight MS-1563 v0001'
+
+#-------------------------------------------------------------#
 
 def list_devices() -> dict[str, list[str]]:
     """This function finds all the hidraw subfolders and looks for the 
@@ -43,7 +48,7 @@ def find_device(hidraw_dict:dict[str, list[str]]) -> str:
     """
 
     for group in hidraw_dict.values():
-        if group[2] == 'HID_NAME=MSI MysticLight MS-1563 v0001':
+        if group[2] == keyboard_name:
             return(group[1])
         
     raise SystemExit("No compatible device found. Sorry")    
