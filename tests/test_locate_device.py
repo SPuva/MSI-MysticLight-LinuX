@@ -1,11 +1,12 @@
 import pytest
 
+
 from rgb_keyboard_project.locate_device import (
+    extract_vid_pid,
     find_device,
     get_location,
     get_vid_pid,
 )
-
 DEVICES = {
     "hidraw0": [
         "DRIVER=hid-generic",
@@ -25,11 +26,11 @@ def test_find_device():
 
     assert device == {"hidraw1": DEVICES["hidraw1"]}
 
-
 def test_vid_pid():
     device = find_device(DEVICES)
 
-    assert get_vid_pid(device) == "HID_ID=0003:00001462:00001563"
+    assert get_vid_pid(device) == (0x1462, 0x1563)
+
 
 
 def test_location():
@@ -58,3 +59,22 @@ def test_multiple_devices():
 
     with pytest.raises(SystemExit):
         find_device(devices)
+
+
+def test_extract_vid_pid():
+    hid_id = "HID_ID=0003:00001462:00001563"
+
+    assert extract_vid_pid(hid_id) == (0x1462, 0x1563)
+
+
+def test_hexadecimal_letters():
+    hid_id = "HID_ID=0003:00001D6B:0000ABCD"
+
+    assert extract_vid_pid(hid_id) == (0x1D6B, 0xABCD)
+
+
+def test_missing_hid_id():
+    device = {"hidraw1": ["HID_NAME=MSI MysticLight"]}
+
+    with pytest.raises(ValueError):
+        get_vid_pid(device)

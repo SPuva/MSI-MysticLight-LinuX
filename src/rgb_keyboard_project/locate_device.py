@@ -66,7 +66,7 @@ def find_device(hidraw_dict: dict[str, list[str]]) -> dict[str, list[str]]:
     return mystic_devices[0]
 
 
-def extract_pic_vid(pid_vid: str) -> tuple[int, int]:
+def extract_vid_pid(pid_vid: str) -> tuple[int, int]:
     """This function extracts the ProductID and the VendorID
     of the device from its HID_ID
     Parameters
@@ -85,7 +85,7 @@ def extract_pic_vid(pid_vid: str) -> tuple[int, int]:
     return vid, pid
 
 
-def get_vid_pid(device_dict: dict[list[str]]) -> tuple[int, int]:
+def get_vid_pid(device_dict: dict[str, list[str]]) -> tuple[int, int]:
     """This function extract the HID_ID, the VID and PID of the device
     information.
     Parameters
@@ -103,7 +103,7 @@ def get_vid_pid(device_dict: dict[list[str]]) -> tuple[int, int]:
 
     for item in device_info:
         if item.startswith("HID_ID="):
-            vid, pid = extract_pic_vid(item)
+            vid, pid = extract_vid_pid(item)
             return vid, pid
     raise  ValueError("HID_ID missing from the retrieved infomation")
 
