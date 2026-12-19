@@ -9,7 +9,6 @@ from pathlib import Path
 # -------------------- Variables -----------------------------#
 
 directory = Path("/sys/class/hidraw")
-# keyboard_name = 'HID_NAME=MSI MysticLight MS-1563 v0001'
 
 # -------------------------------------------------------------#
 
@@ -67,13 +66,13 @@ def find_device(hidraw_dict: dict[str, list[str]]) -> list[dict[str]]:
     return mystic_devices[0]
 
 
-def extract_pic_vid(pid_vid:str) -> tuple[str, str]:
-    """This function extracts the ProductID and the VendorID 
+def extract_pic_vid(pid_vid: str) -> tuple[str, str]:
+    """This function extracts the ProductID and the VendorID
     of the device from its HID_ID
     Parameters
     ----------
     pid_vid (str): HID_ID string of the device
-    
+
     Returns
     -------
     pid (str): ProductID of the device
@@ -139,7 +138,6 @@ def path_to_device(location: str) -> Path:
     loc_device = Path("/dev") / location
     if not loc_device.is_char_device():
         raise ValueError(f"{loc_device} is not a character device")
-    # print(loc_device.name)
 
     return loc_device
 

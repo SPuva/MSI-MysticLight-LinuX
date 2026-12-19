@@ -1,3 +1,5 @@
+"""Connects all the subfiles to run the program"""
+
 from rgb_keyboard_project.colours import color_list_rgb
 from rgb_keyboard_project.controller import keyboard_set
 from rgb_keyboard_project.locate_device import location_ID_device

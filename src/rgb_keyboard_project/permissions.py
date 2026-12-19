@@ -1,6 +1,6 @@
+import os
 import subprocess
 from pathlib import Path
-import os
 
 # -----------------Variables----------------------------------#
 RULE_PATH = Path("/etc/udev/rules.d/70-msi-mysticlight.rules")
@@ -45,7 +45,7 @@ def activate_rule(location: str) -> None:
     )
 
 
-def check_permissions(device_path:str) -> bool:
-    dev_path =  Path("/dev") / device_path
+def check_permissions(device_path: str) -> bool:
+    dev_path = Path("/dev") / device_path
 
     return os.access(dev_path, os.R_OK | os.W_OK)
