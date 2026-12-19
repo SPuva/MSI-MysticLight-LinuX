@@ -5,6 +5,7 @@ MAX_SPEED = 2
 MAX_BRIGHTNESS = 10
 MAX_COLOURS = 7
 MAX_MODE = 6
+REPORT_SIZE = 64
 #-------------------------------------------------------------#
 
 def create_message(lighting_mode:int, speed:int, brightness:int,
@@ -16,11 +17,11 @@ def create_message(lighting_mode:int, speed:int, brightness:int,
     lighting_mode (int) : style of lighting (0-6)
     speed (int): how fast the colours change (0-2)
     brightness (int): keyboard brightness (0-10)
-    colours (list[bytes]) list with the colours that will be used (0-7)
+    colours (list[bytes]): list with the colours that will be used (0-7)
 
     Returns
     -------
-    report (bytearray): Array with 64 bits containing the message 
+    report (bytearray): Array with 64 bytes containing the message 
     """
     if lighting_mode < 0 or lighting_mode > MAX_MODE:
         raise ValueError(f"Lighting mode needs a value between 0 and {MAX_MODE}")
@@ -34,7 +35,7 @@ def create_message(lighting_mode:int, speed:int, brightness:int,
     if len(colours) < 1 or len(colours) > MAX_COLOURS:
         raise ValueError(f"At least one coulour and no more than {MAX_COLOURS}")
     
-    report = bytearray(64)
+    report = bytearray(REPORT_SIZE)
     report[0] = 2
     report[2] = lighting_mode
     report[3] = speed
@@ -45,6 +46,9 @@ def create_message(lighting_mode:int, speed:int, brightness:int,
     for colour in colours:
         report[count: count+3] = colour
         count += 3
+
+    if len(report) != 64:
+        raise ValueError("The report must be 64 bytes long.")    
     return report    
 
 
