@@ -49,3 +49,16 @@ def check_permissions(device_path: str) -> bool:
     dev_path = Path("/dev") / device_path
 
     return os.access(dev_path, os.R_OK | os.W_OK)
+
+def turn_on_permissions(loc: str, vid:int, pid:int) -> None:
+    if check_permissions(loc):
+        return
+    rule = permission_rule(vid, pid)
+    install_rule(rule)
+    activate_rule(loc)
+
+    if not check_permissions(loc):
+        raise PermissionError("Unable to obtain device permissions.")
+
+
+
