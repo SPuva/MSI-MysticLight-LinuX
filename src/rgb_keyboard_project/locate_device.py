@@ -105,7 +105,7 @@ def get_vid_pid(device_dict: dict[str, list[str]]) -> tuple[int, int]:
         if item.startswith("HID_ID="):
             vid, pid = extract_vid_pid(item)
             return vid, pid
-    raise  ValueError("HID_ID missing from the retrieved infomation")
+    raise ValueError("HID_ID missing from the retrieved infomation")
 
 
 def get_location(device_dict: dict[str, list[str]]) -> str:

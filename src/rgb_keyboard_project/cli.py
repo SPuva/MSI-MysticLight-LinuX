@@ -8,10 +8,17 @@ from rgb_keyboard_project.protocol_message import (
     MAX_MODE,
     MAX_SPEED,
 )
-from rgb_keyboard_project.rgb_keyboard import msi_keyboard
+from rgb_keyboard_project.rgb_keyboard import install_permissions, msi_keyboard
 
 
-@click.command()
+@click.group()
+def cmd_group():
+    """Group of functions designed to activate the MysticLight
+    LED RGB keyboard lights plus installation."""
+    pass
+
+
+@cmd_group.command(name="on")
 @click.option(
     "--brightness",
     "-b",
@@ -43,3 +50,8 @@ def app(colours: list[str], brightness: int, lightmode: int, speed: int) -> None
     if len(colours) > MAX_COLOURS:
         raise click.BadParameter(f"The maximum number of colours is {MAX_COLOURS}.")
     msi_keyboard(colours, lightmode, speed, brightness)
+
+
+@cmd_group.command(name="setup")
+def turn_on_permissions():
+    install_permissions()

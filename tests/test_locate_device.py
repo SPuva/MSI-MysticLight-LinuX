@@ -1,12 +1,12 @@
 import pytest
 
-
 from rgb_keyboard_project.locate_device import (
     extract_vid_pid,
     find_device,
     get_location,
     get_vid_pid,
 )
+
 DEVICES = {
     "hidraw0": [
         "DRIVER=hid-generic",
@@ -26,11 +26,11 @@ def test_find_device():
 
     assert device == {"hidraw1": DEVICES["hidraw1"]}
 
+
 def test_vid_pid():
     device = find_device(DEVICES)
 
     assert get_vid_pid(device) == (0x1462, 0x1563)
-
 
 
 def test_location():

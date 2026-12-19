@@ -1,5 +1,5 @@
-from rgb_keyboard_project.permissions import permission_rule
 from rgb_keyboard_project.locate_device import extract_vid_pid
+from rgb_keyboard_project.permissions import permission_rule
 
 
 def test_permission_rule():
@@ -18,8 +18,6 @@ def test_hex_padding():
 
     assert 'ATTRS{idVendor}=="001a"' in rule
     assert 'ATTRS{idProduct}=="005b"' in rule
-
-    
 
 
 def test_hid_id_to_rule():

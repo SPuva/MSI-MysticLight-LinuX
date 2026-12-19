@@ -3,6 +3,7 @@
 from rgb_keyboard_project.colours import color_list_rgb
 from rgb_keyboard_project.controller import keyboard_set
 from rgb_keyboard_project.locate_device import location_ID_device
+from rgb_keyboard_project.permissions import turn_on_permissions
 from rgb_keyboard_project.protocol_message import create_message
 
 # -------------------Variables to check the program-------------#
@@ -24,12 +25,28 @@ brightness = 8
 def msi_keyboard(
     colors: list[str], lighting_mode: int, speed: int, brightness: int
 ) -> None:
+    """Connects to the MSI keyboard and adapts the set up for the current 
+    session based on the parameters added by the user.
+    Parameters
+    ----------
+    colors (list[str]): list of colours 
+    lighting_mode (int): Style of colours changing
+    speed (int): Time it takes to change colour
+    brightness (int): intensity of the LED lights
+    """
 
     color_bytes = color_list_rgb(colors)
     loc_path, vid, pid = location_ID_device()
     message = create_message(lighting_mode, speed, brightness, color_bytes)
 
     keyboard_set(loc_path, message)
+
+
+def install_permissions() -> None:
+    """Creates permissions to avoid needing to use sudo to run the 
+    program"""
+    loc, vid, pid = location_ID_device()
+    turn_on_permissions(loc, vid, pid)
 
 
 # ------------------------------ CODE TESTING -------------------------#
