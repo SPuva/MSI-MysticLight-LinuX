@@ -103,7 +103,26 @@ def get_location(device_dict: dict[str, list[str]]) -> str:
     return loc
 
 
-def location_ID_device() -> tuple[str, str]:
+def path_to_device(location: str) -> Path:
+    """This function constructs a path to the HID device node.
+    Parameters
+    ----------
+    location (str): name of the hidraw device
+
+    Returns
+    --------
+    loc_device (Path): Path to the device
+
+    Raises an error if the path does not point to a device node
+    """
+    loc_device = Path("/dev") / location
+    if not loc_device.is_char_device():
+        raise ValueError(f"{loc_device} is not a character device")
+    # print(loc_device.name)
+
+    return loc_device
+
+def location_ID_device() -> tuple[str, Path]:
     """This function locates the device extracts its location PID and VID
     Returns
     -------
@@ -114,4 +133,5 @@ def location_ID_device() -> tuple[str, str]:
     device_info = find_device(devices)
     id_device = get_vid_pid(device_info)
     location = get_location(device_info)
-    return location, id_device
+    location_path = path_to_device(location)
+    return location_path, id_device

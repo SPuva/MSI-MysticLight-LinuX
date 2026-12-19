@@ -1,41 +1,44 @@
+from rgb_keyboard_project.colours import random_colour, color_list_rgb
+from rgb_keyboard_project.locate_device import location_ID_device
+from rgb_keyboard_project.protocol_message import create_message
+from rgb_keyboard_project.controller import keyboard_set
+
 from pathlib import Path
 
-from rgb_keyboard_project.colours import colour_to_rgb, random_colour
-from rgb_keyboard_project.locate_device import location_ID_device
+#-------------------Variables to check the program-------------#
+color1 = "white"
+color2 = "blue"
+color3= "pink"
+color4 = "green"
+
+colors = (color1, color2, color3, color4)
+
+speed = 1
+lighting_mode = 5
+brightness = 8
 
 
-def path_to_device(location: str) -> Path:
-    """This function constructs a path to the HID device node.
-    Parameters
-    ----------
-    location (str): name of the hidraw device
+#--------------------------------------------------------------#
 
-    Returns
-    --------
-    loc_device (Path): Path to the device
-
-    Raises an error if the path does not point to a device node
-    """
-    loc_device = Path("/dev") / location
-    if not loc_device.is_char_device():
-        raise ValueError(f"{loc_device} is not a character device")
-    # print(loc_device.name)
-
-    return loc_device
+def main():
+    color_bytes = color_list_rgb(colors)
+    loc_path, id_device = location_ID_device()
+    message = create_message(lighting_mode, speed, brightness, color_bytes)
+    print(loc_path)
+    print(id_device)
+    print(color_bytes)
+    print(len(message))
+    print(message.hex(" "))
+    keyboard_set(loc_path, message)
 
 
-print(colour_to_rgb("magenta"))
 
-location, hid_id = location_ID_device()
+if __name__ == "__main__":
+    main()   
+    
 
-print(location, hid_id)
 
-device = path_to_device(location)
 
-print(device.is_char_device())
 
-print(random_colour())
 
-with device.open("r+b", buffering=0) as dev:
-    print(dev)
-    print(dev.fileno())
+

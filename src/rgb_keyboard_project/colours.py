@@ -64,3 +64,11 @@ def random_colour() -> bytes:
         colour += random.choice(HEX_NUMS)
     colour = bytes.fromhex(colour)
     return colour
+
+def color_list_rgb(color_list: list[str]) ->list[bytes]:
+    color_byte_list = []
+    for color in color_list:
+        color_byte = colour_to_rgb(color)
+        color_byte_list.append(color_byte)
+
+    return color_byte_list
