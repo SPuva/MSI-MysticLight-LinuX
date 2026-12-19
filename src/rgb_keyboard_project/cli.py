@@ -38,6 +38,8 @@ from rgb_keyboard_project.rgb_keyboard import msi_keyboard
 )
 @click.argument("colours", nargs=-1, required=True)
 def app(colours: list[str], brightness: int, lightmode: int, speed: int) -> None:
+    """Choose your parameters! Cool colours! Nice Speed! and Enjoy the view!!
+    Usage: msirgb blue pink yellow green... Up to 7 colours!"""
     if len(colours) > MAX_COLOURS:
         raise click.BadParameter(f"The maximum number of colours is {MAX_COLOURS}.")
     msi_keyboard(colours, lightmode, speed, brightness)
