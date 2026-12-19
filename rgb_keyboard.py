@@ -63,7 +63,20 @@ def find_device(hidraw_dict:dict[str, list[str]]) -> list[str]:
            
     return mystic_devices[0]
 
+
 def get_VIP_PID(device_info:list[str]) -> str:
+    """This function extract the HID_ID, the VID and PID of the device
+    information.
+    Parameters
+    ----------
+    device_info (list[str]): list with the information related to one
+    device.
+      
+    Returns
+    -------
+    item (str): the information related to HID_ID
+    """
+    
     for item in device_info:
         if item.startswith("HID_ID="):
             return item
