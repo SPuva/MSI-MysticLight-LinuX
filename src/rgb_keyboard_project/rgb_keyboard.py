@@ -3,7 +3,6 @@ from rgb_keyboard_project.locate_device import location_ID_device
 from rgb_keyboard_project.protocol_message import create_message
 from rgb_keyboard_project.controller import keyboard_set
 
-from pathlib import Path
 
 #-------------------Variables to check the program-------------#
 color1 = "white"
