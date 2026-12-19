@@ -34,9 +34,11 @@ def list_devices() -> dict[str, list[str]]:
     return device_dict 
 
 
-def find_device(hidraw_dict:dict[str, list[str]]) -> str:
+def find_device(hidraw_dict:dict[str, list[str]]) -> list[str]:
     """Locates the HID_ID of the device by looking for the HID NAME in
-    the devices list.
+    the devices list. 
+    Raises an error if there is more than one device or none and
+    exits.
     Parameters
     -----------
     hidraw_dict (dict[str, list[str]]): Dictionary with all the HID elements
@@ -44,7 +46,7 @@ def find_device(hidraw_dict:dict[str, list[str]]) -> str:
     
     Returns
     -------
-    str: HID_ID of the device to set up.
+    mysctic_devices (list[str]): HID_ID of the device to set up.
     """
     mystic_devices = []
 
@@ -59,7 +61,13 @@ def find_device(hidraw_dict:dict[str, list[str]]) -> str:
     elif len(mystic_devices) > 1:
         raise SystemExit("There is more than one compatible keyboard.")
            
-    return mystic_devices                  
+    return mystic_devices[0]
+
+def get_VIP_PID(device_info:list[str]) -> str:
+    for item in device_info:
+        if item.startswith("HID_ID="):
+            return item
+
 
 
 def color_to_hex(color:str) -> str:
@@ -89,7 +97,8 @@ def color_to_hex(color:str) -> str:
 
 
 x = list_devices()
-print(find_device(x))
+print(get_VIP_PID((find_device(x))))
+
 
 for key, values in x.items():
     #print(len(x))
