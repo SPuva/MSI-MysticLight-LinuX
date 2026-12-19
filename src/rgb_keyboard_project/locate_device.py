@@ -68,6 +68,17 @@ def find_device(hidraw_dict: dict[str, list[str]]) -> list[dict[str]]:
 
 
 def extract_pic_vid(pid_vid:str) -> tuple[str, str]:
+    """This function extracts the ProductID and the VendorID 
+    of the device from its HID_ID
+    Parameters
+    ----------
+    pid_vid (str): HID_ID string of the device
+    
+    Returns
+    -------
+    pid (str): ProductID of the device
+    vid (str): VendorID of the device
+    """
     split_1 = pid_vid.split("=")[1]
     split_2 = split_1.split(":")
     vid = split_2[1]
