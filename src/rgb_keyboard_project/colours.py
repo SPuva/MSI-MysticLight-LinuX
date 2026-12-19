@@ -70,13 +70,14 @@ def random_colour() -> bytes:
     colour = bytes.fromhex(colour)
     return colour
 
-def color_list_rgb(color_list: list[str]) ->list[bytes]:
+
+def color_list_rgb(color_list: list[str]) -> list[bytes]:
     """Converts a list of colours in string format into a list of
     colours in byte format or RGB in binary.
     Parameters
     ----------
     color_list (list[str]): list with colours in English
-    
+
     Returns
     -------
     color_byte_list (list[bytes]): list of colours inRGB byte form

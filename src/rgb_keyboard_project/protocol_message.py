@@ -1,15 +1,17 @@
 """Build the message that will be sent to the firmware"""
 
-#------------------------- Variables-------------------------#
+# ------------------------- Variables-------------------------#
 MAX_SPEED = 2
 MAX_BRIGHTNESS = 10
 MAX_COLOURS = 7
 MAX_MODE = 6
 REPORT_SIZE = 64
-#-------------------------------------------------------------#
+# -------------------------------------------------------------#
 
-def create_message(lighting_mode:int, speed:int, brightness:int,
-                    colours: list[bytes]) ->bytearray:
+
+def create_message(
+    lighting_mode: int, speed: int, brightness: int, colours: list[bytes]
+) -> bytearray:
     """Receives the intructions and creates a message in bytearray to
     communicate with the firmware
     Parameters
@@ -21,7 +23,7 @@ def create_message(lighting_mode:int, speed:int, brightness:int,
 
     Returns
     -------
-    report (bytearray): Array with 64 bytes containing the message 
+    report (bytearray): Array with 64 bytes containing the message
     """
     if lighting_mode < 0 or lighting_mode > MAX_MODE:
         raise ValueError(f"Lighting mode needs a value between 0 and {MAX_MODE}")
@@ -34,7 +36,7 @@ def create_message(lighting_mode:int, speed:int, brightness:int,
 
     if len(colours) < 1 or len(colours) > MAX_COLOURS:
         raise ValueError(f"At least one coulour and no more than {MAX_COLOURS}")
-    
+
     report = bytearray(REPORT_SIZE)
     report[0] = 2
     report[2] = lighting_mode
@@ -44,12 +46,9 @@ def create_message(lighting_mode:int, speed:int, brightness:int,
 
     count = 6
     for colour in colours:
-        report[count: count+3] = colour
+        report[count : count + 3] = colour
         count += 3
 
     if len(report) != 64:
-        raise ValueError("The report must be 64 bytes long.")    
-    return report    
-
-
-
+        raise ValueError("The report must be 64 bytes long.")
+    return report

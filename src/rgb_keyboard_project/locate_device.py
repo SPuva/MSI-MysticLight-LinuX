@@ -122,6 +122,7 @@ def path_to_device(location: str) -> Path:
 
     return loc_device
 
+
 def location_ID_device() -> tuple[str, Path]:
     """This function locates the device extracts its location PID and VID
     Returns
