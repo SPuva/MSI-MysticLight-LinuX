@@ -25,11 +25,11 @@ brightness = 8
 def msi_keyboard(
     colors: list[str], lighting_mode: int, speed: int, brightness: int
 ) -> None:
-    """Connects to the MSI keyboard and adapts the set up for the current 
+    """Connects to the MSI keyboard and adapts the set up for the current
     session based on the parameters added by the user.
     Parameters
     ----------
-    colors (list[str]): list of colours 
+    colors (list[str]): list of colours
     lighting_mode (int): Style of colours changing
     speed (int): Time it takes to change colour
     brightness (int): intensity of the LED lights
@@ -43,7 +43,7 @@ def msi_keyboard(
 
 
 def install_permissions() -> None:
-    """Creates permissions to avoid needing to use sudo to run the 
+    """Creates permissions to avoid needing to use sudo to run the
     program"""
     loc, vid, pid = location_ID_device()
     turn_on_permissions(loc, vid, pid)

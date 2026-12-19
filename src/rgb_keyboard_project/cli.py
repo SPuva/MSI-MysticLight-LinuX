@@ -1,7 +1,10 @@
 """This is the CLI of the app for the Mystic Light MSI keyboard using Linux"""
 
+import subprocess
+
 import click
 
+from rgb_keyboard_project.colours import COLORS
 from rgb_keyboard_project.protocol_message import (
     MAX_BRIGHTNESS,
     MAX_COLOURS,
@@ -31,7 +34,8 @@ def cmd_group():
     "--lightmode",
     "-l",
     type=click.IntRange(0, MAX_MODE),
-    help="The mode of the light",
+    help="Lighting mode: 0=off, 1=static, 2=breathing, "
+    "3=flash, 4=double flash, 5=cycle, 6=smooth cycle.",
     default=5,
     show_default=True,
 )
@@ -43,17 +47,32 @@ def cmd_group():
     help="Speed at which the colour changes",
     show_default=True,
 )
-@click.argument("colours", nargs=-1, required=True)
-def app(colours: list[str], brightness: int, lightmode: int, speed: int) -> None:
+@click.argument(
+    "colours",
+    nargs=-1,
+    required=True,
+    type=click.Choice(list(COLORS), case_sensitive=False),
+)
+def app(colours: tuple[str, ...], brightness: int, lightmode: int, speed: int) -> None:
     """Choose your parameters! Cool colours! Nice Speed! and Enjoy the view!!
     Usage: msirgb blue pink yellow green... Up to 7 colours!"""
     if len(colours) > MAX_COLOURS:
         raise click.BadParameter(f"The maximum number of colours is {MAX_COLOURS}.")
-    msi_keyboard(colours, lightmode, speed, brightness)
+    try:
+        msi_keyboard(colours, lightmode, speed, brightness)
+    except PermissionError as error:
+        raise click.ClickException(
+            "Permission denied run 'mysticlight setup' first."
+        ) from error
+    except ValueError as error:
+        raise click.ClickException(str(error)) from error
 
 
 @cmd_group.command(name="setup")
-def turn_on_permissions():
-    """Installs the necessary permissions to 
+def turn_on_permissions() -> None:
+    """Installs the necessary permissions to
     run the program as a normal user."""
-    install_permissions()
+    try:
+        install_permissions()
+    except (OSError, ValueError, subprocess.CalledProcessError) as error:
+        raise click.ClickException(str(error)) from error
