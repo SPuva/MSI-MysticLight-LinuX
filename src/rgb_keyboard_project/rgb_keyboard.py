@@ -47,6 +47,7 @@ def path_to_device(location:str) -> Path:
     loc_device = Path("/dev") / location
     if not loc_device.is_char_device():
         raise ValueError(f"{loc_device} is not a character device")
+    print(loc_device.name)
     
     return loc_device
 
@@ -59,3 +60,7 @@ print(location, hid_id)
 device =path_to_device(location)
 
 print(device.is_char_device())
+
+with device.open("r+b", buffering=0) as dev:
+    print(dev)
+    print(dev.fileno())
