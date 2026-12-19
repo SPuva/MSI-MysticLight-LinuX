@@ -54,4 +54,6 @@ def app(colours: list[str], brightness: int, lightmode: int, speed: int) -> None
 
 @cmd_group.command(name="setup")
 def turn_on_permissions():
+    """Installs the necessary permissions to 
+    run the program as a normal user."""
     install_permissions()
