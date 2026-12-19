@@ -41,9 +41,13 @@ def path_to_device(location:str) -> Path:
     Returns
     --------
     loc_device (Path): Path to the device
+
+    Raises an error if the path does not point to a device node
     """
     loc_device = Path("/dev") / location
-
+    if not loc_device.is_char_device():
+        raise ValueError(f"{loc_device} is not a character device")
+    
     return loc_device
 
 
@@ -52,4 +56,6 @@ location, hid_id = location_ID_device()
 
 print(location, hid_id)
 
-print(path_to_device(location))
+device =path_to_device(location)
+
+print(device.is_char_device())
