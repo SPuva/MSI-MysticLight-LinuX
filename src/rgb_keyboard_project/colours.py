@@ -1,53 +1,66 @@
-"""Translates a colour into its hexadecimal form""" 
+"""Translates a colour into its hexadecimal form"""
+
 import random
 
 # -------------------Variables------------------------------------#
 COLORS = {
-    "red":     "FF0000",
-    "green":   "00FF00",
-    "blue":    "0000FF",
-    "yellow":  "FFFF00",
+    "red": "FF0000",
+    "green": "00FF00",
+    "blue": "0000FF",
+    "yellow": "FFFF00",
     "magenta": "FF00FF",
-    "cyan":    "00FFFF",
-    "white":   "FFFFFF",
-    "orange":  "FF8000",
-    "purple":  "800080",
-    "pink":    "FF69B4",
-    "off":     "000000",
+    "cyan": "00FFFF",
+    "white": "FFFFFF",
+    "orange": "FF8000",
+    "purple": "800080",
+    "pink": "FF69B4",
+    "off": "000000",
 }
 
-HEX_NUMS = ['0', '1','2','3','4','5','6','7','8','9','A','B','C','D','E','F']
-#-------------------------------------------------------------------#
+HEX_NUMS = [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+]
+# -------------------------------------------------------------------#
 
-def colour_to_rgb(colour:str) -> bytes:
+
+def colour_to_rgb(colour: str) -> bytes:
     """This function relates the name of a colour with its
     RGB in hexadecimal conversion.
     Parameters
     ----------
     color (str): name of the color.
 
-    Returnsfrom pathlib import Path 
+    Returnsfrom pathlib import Path
     --------
     rgb (str): color in hex.
     """
     colour = colour.lower()
     if colour in COLORS:
         rgb = COLORS[colour]
-        rgb = bytes.fromhex(rgb)    
+        rgb = bytes.fromhex(rgb)
     else:
         raise ValueError("Invalid Color")
     return rgb
 
 
 def random_colour() -> bytes:
-    colour = str()
+    colour = ""
     for _ in range(6):
         colour += random.choice(HEX_NUMS)
-    colour = bytes.fromhex(colour)    
+    colour = bytes.fromhex(colour)
     return colour
-
-
-
-
-                
-

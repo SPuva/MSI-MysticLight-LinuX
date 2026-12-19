@@ -2,10 +2,9 @@ import pytest
 
 from rgb_keyboard_project.locate_device import (
     find_device,
-    get_vid_pid,
     get_location,
+    get_vid_pid,
 )
-
 
 DEVICES = {
     "hidraw0": [
@@ -32,10 +31,12 @@ def test_vid_pid():
 
     assert get_vid_pid(device) == "HID_ID=0003:00001462:00001563"
 
+
 def test_location():
     device = find_device(DEVICES)
 
     assert get_location(device) == "hidraw1"
+
 
 def test_no_devices():
     with pytest.raises(SystemExit):
@@ -47,6 +48,7 @@ def test_incompatible_device():
 
     with pytest.raises(SystemExit):
         find_device(devices)
+
 
 def test_multiple_devices():
     devices = {

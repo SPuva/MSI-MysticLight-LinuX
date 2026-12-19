@@ -1,17 +1,15 @@
 from pathlib import Path
 
-from rgb_keyboard_project.locate_device import location_ID_device
 from rgb_keyboard_project.colours import colour_to_rgb, random_colour
+from rgb_keyboard_project.locate_device import location_ID_device
 
 
-
-
-def path_to_device(location:str) -> Path:
+def path_to_device(location: str) -> Path:
     """This function constructs a path to the HID device node.
     Parameters
     ----------
     location (str): name of the hidraw device
-    
+
     Returns
     --------
     loc_device (Path): Path to the device
@@ -22,9 +20,8 @@ def path_to_device(location:str) -> Path:
     if not loc_device.is_char_device():
         raise ValueError(f"{loc_device} is not a character device")
     print(loc_device.name)
-    
-    return loc_device
 
+    return loc_device
 
 
 print(colour_to_rgb("magenta"))
@@ -33,7 +30,7 @@ location, hid_id = location_ID_device()
 
 print(location, hid_id)
 
-device =path_to_device(location)
+device = path_to_device(location)
 
 print(device.is_char_device())
 
