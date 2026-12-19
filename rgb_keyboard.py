@@ -46,12 +46,20 @@ def find_device(hidraw_dict:dict[str, list[str]]) -> str:
     -------
     str: HID_ID of the device to set up.
     """
+    mystic_devices = []
 
-    for group in hidraw_dict.values():
-        if "MysticLight" in str(group[2]):
-            return(group[1])
-        
-    raise SystemExit("No compatible device found. Sorry")    
+    for location, properties in hidraw_dict.items():
+        for property in properties:
+            if property.startswith("HID_NAME="):
+                if "MysticLight" in property:
+                    mystic_devices.append(properties)
+
+    if len(mystic_devices) == 0:
+        raise SystemExit("No compatible device found. Sorry")
+    elif len(mystic_devices) > 1:
+        raise SystemExit("There is more than one compatible keyboard.")
+           
+    return mystic_devices                  
 
 
 def color_to_hex(color:str) -> str:
