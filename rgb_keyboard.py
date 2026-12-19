@@ -85,7 +85,18 @@ def get_vid_pid(device_dict:dict[list[str]]) -> str:
             return item
 
 
-def get_location(device_dict: dict[list[str]]) -> str:
+def get_location(device_dict: dict[str, list[str]]) -> str:
+    """This function extract the hidraw folder where the device is 
+    located from the dictionary
+    Parameters
+    ----------
+    device_dict (dict[str, list[str]]): dictionary with the location 
+    and device info in a list of strings.
+    
+    Returns
+    -------
+    loc (str): name of the hidraw folder
+    """
     loc =list(device_dict.keys())[0]  
     return loc
 
