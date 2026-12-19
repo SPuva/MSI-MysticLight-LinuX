@@ -2,7 +2,12 @@
 
 import click
 
-from rgb_keyboard_project.protocol_message import (MAX_COLOURS, MAX_BRIGHTNESS, MAX_SPEED, MAX_MODE)
+from rgb_keyboard_project.protocol_message import (
+    MAX_BRIGHTNESS,
+    MAX_COLOURS,
+    MAX_MODE,
+    MAX_SPEED,
+)
 from rgb_keyboard_project.rgb_keyboard import msi_keyboard
 
 
@@ -13,6 +18,7 @@ from rgb_keyboard_project.rgb_keyboard import msi_keyboard
     help="Level of brightness",
     type=click.IntRange(0, MAX_BRIGHTNESS),
     default=10,
+    show_default=True,
 )
 @click.option(
     "--lightmode",
@@ -20,6 +26,7 @@ from rgb_keyboard_project.rgb_keyboard import msi_keyboard
     type=click.IntRange(0, MAX_MODE),
     help="The mode of the light",
     default=5,
+    show_default=True,
 )
 @click.option(
     "--speed",
@@ -27,6 +34,7 @@ from rgb_keyboard_project.rgb_keyboard import msi_keyboard
     type=click.IntRange(0, MAX_SPEED),
     default=1,
     help="Speed at which the colour changes",
+    show_default=True,
 )
 @click.argument("colours", nargs=-1, required=True)
 def app(colours: list[str], brightness: int, lightmode: int, speed: int) -> None:
