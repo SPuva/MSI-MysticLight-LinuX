@@ -142,12 +142,13 @@ def path_to_device(location: str) -> Path:
     return loc_device
 
 
-def location_ID_device() -> tuple[Path, str, str]:
+def location_ID_device() -> tuple[Path, int, int]:
     """This function locates the device extracts its location PID and VID
     Returns
     -------
     location (str): hydraw folder
-    id_device (str): HID_ID of the keyboards.
+    vid(int): VendorID of the device
+    pid (int): ProductID of the device
     """
     devices = list_devices()
     device_info = find_device(devices)
