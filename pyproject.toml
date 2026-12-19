@@ -7,7 +7,9 @@ authors = [
     { name = "S", email = "sara.porta.etssam@student.uva.nl" }
 ]
 requires-python = ">=3.14"
-dependencies = []
+dependencies = [
+    "click>=8.5.1",
+]
 
 [project.scripts]
 rgb-keyboard-project = "rgb_keyboard_project:main"
