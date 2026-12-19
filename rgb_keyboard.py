@@ -51,10 +51,9 @@ def find_device(hidraw_dict:dict[str, list[str]]) -> list[str]:
     mystic_devices = []
 
     for location, properties in hidraw_dict.items():
-        for property in properties:
-            if property.startswith("HID_NAME="):
-                if "MysticLight" in property:
-                    mystic_devices.append(properties)
+        for prop in properties:
+            if (prop.startswith("HID_NAME="))and ("MysticLight" in prop):
+                mystic_devices.append(properties)
 
     if len(mystic_devices) == 0:
         raise SystemExit("No compatible device found. Sorry")
@@ -64,7 +63,7 @@ def find_device(hidraw_dict:dict[str, list[str]]) -> list[str]:
     return mystic_devices[0]
 
 
-def get_VIP_PID(device_info:list[str]) -> str:
+def get_vid_pid(device_info:list[str]) -> str:
     """This function extract the HID_ID, the VID and PID of the device
     information.
     Parameters
@@ -76,7 +75,7 @@ def get_VIP_PID(device_info:list[str]) -> str:
     -------
     item (str): the information related to HID_ID
     """
-    
+
     for item in device_info:
         if item.startswith("HID_ID="):
             return item
@@ -110,7 +109,7 @@ def color_to_hex(color:str) -> str:
 
 
 x = list_devices()
-print(get_VIP_PID((find_device(x))))
+print(get_vid_pid((find_device(x))))
 
 
 for key, values in x.items():
