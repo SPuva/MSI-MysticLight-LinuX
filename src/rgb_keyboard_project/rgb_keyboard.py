@@ -2,7 +2,21 @@ from pathlib import Path
 
 from rgb_keyboard_project.locate_device import location_ID_device
 
-
+# -------------------Variables------------------------------------#
+COLORS = {
+    "red":     "FF0000",
+    "green":   "00FF00",
+    "blue":    "0000FF",
+    "yellow":  "FFFF00",
+    "magenta": "FF00FF",
+    "cyan":    "00FFFF",
+    "white":   "FFFFFF",
+    "orange":  "FF8000",
+    "purple":  "800080",
+    "pink":    "FF69B4",
+    "off":     "000000",
+}
+#-------------------------------------------------------------------#
 
 def color_to_hex(color:str) -> str:
     """This function relates the name of a colour with its
@@ -16,14 +30,8 @@ def color_to_hex(color:str) -> str:
     rgb (str): color in hex.
     """
     
-    if color == "magenta":
-        rgb = bytes.fromhex("FF0000")
-    elif color == "yellow":
-        rgb = bytes.fromhex("000000")
-    elif color == "green":
-        rgb = bytes.fromhex("00FF00")
-    elif color == "blue":
-        rgb = bytes.fromhex("0000FF")
+    if color in COLORS:
+        rgb = COLORS[color]
     else:
         raise ValueError("Invalid Color")
     return rgb
@@ -51,7 +59,7 @@ def path_to_device(location:str) -> Path:
     
     return loc_device
 
-
+print(color_to_hex("magenta"))
 
 location, hid_id = location_ID_device()
 
