@@ -21,7 +21,7 @@ No background processes running, direct communication with the keyboard controll
 |---------|-------|--------|-------|-----------|
 | Colours |        | Colours to illuminate the keyboard | No default: check the list of colours available | mysticlight on pink blue green red cyan white |
 |Brightness | "--brightness" "-b" | Level of brightness of the LED lights | 10 Accepted value range(0-10)| mysticlight on blue green -b 8 |
-| Speed | "--speed" "-s" | Time in between colour changes | 1 (1-2) | mysticlight on cyan pink -s 1 |
+| Speed | "--speed" "-s" | Time in between colour changes | 1 (0-2) | mysticlight on cyan pink -s 1 |
 | Light effects | "--lightmode" "-l" | Patterns that the light changes follow | 5 (0-6) | mysticlight on white yellow green -l 3 |
 
 
@@ -90,6 +90,20 @@ At the moment, the list of colours include:
 - Pink
 
 You can add more colours in the file "colours.py". Name plus their hexadecimal RGB form.
+
+## Lighting modes
+
+With the flag --lightmode or -l you can choose between different lighting effects:
+
+| Mode | Effect |
+|-------|--------|
+|0       | Off |
+| 1      | Static |
+| 2     | Breathing|
+| 3 | Flash|
+| 4 | Double Flash |
+| 5| Cycle|
+ 6 | Smooth Cycle |
 
 
 ### Compatibility
