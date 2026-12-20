@@ -12,12 +12,11 @@ from rgb_keyboard_project.protocol_message import (
     MAX_SPEED,
 )
 from rgb_keyboard_project.rgb_keyboard import (
-    install_permissions, 
-    msi_keyboard, 
-    check_compatible, 
-    uninstall_permissions
-    )
-
+    check_compatible,
+    install_permissions,
+    msi_keyboard,
+    uninstall_permissions,
+)
 
 
 @click.group()
@@ -83,6 +82,7 @@ def turn_on_permissions() -> None:
     except (OSError, ValueError, subprocess.CalledProcessError) as error:
         raise click.ClickException(str(error)) from error
 
+
 @cmd_group.command(name="compatibility")
 def check_level_compatibility() -> None:
     """Check if your keyboard if compatible, maybe compatible
@@ -94,20 +94,13 @@ def check_level_compatibility() -> None:
         raise click.ClickException(str(error)) from error
 
 
-@cmd_group.command(name="uninstall")  
+@cmd_group.command(name="uninstall")
 @click.confirmation_option(prompt="Delete rule so the program does not require sudo?")
 def uninstall_rule() -> None:
-    """Remove the MysticLight device rule """
+    """Remove the MysticLight device rule"""
     try:
         uninstall_permissions()
         click.echo("Permission Rule removed")
 
     except (OSError, ValueError, subprocess.CalledProcessError) as error:
         raise click.ClickException(str(error)) from error
-
-        
-    
-
-
-
-    
