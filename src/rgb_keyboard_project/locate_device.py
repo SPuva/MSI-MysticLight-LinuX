@@ -10,6 +10,20 @@ from pathlib import Path
 
 directory = Path("/sys/class/hidraw")
 
+TESTED_DEVICES = {
+    (0x1462, 0x1563),
+}
+
+POTENTIALLY_COMPATIBLE = {
+    (0x1462, 0x1601),
+    (0x1462, 0x1603),
+    (0x1462, 0x1605),
+    (0x1462, 0x1562),
+    (0x1462, 0x1564),
+    (0x1462, 0x1570),
+    (0x1462, 0x1572),
+}
+
 # -------------------------------------------------------------#
 
 
@@ -20,6 +34,7 @@ def list_devices() -> dict[str, list[str]]:
      Returns
      --------
      devices_list (dict[str, list[str]]): list with the information of the HID devices
+     and the hidraw folder where they are located.
     """
 
     device_dict = {}
@@ -43,7 +58,7 @@ def find_device(hidraw_dict: dict[str, list[str]]) -> dict[str, list[str]]:
     Parameters
     -----------
     hidraw_dict (dict[str, list[str]]): Dictionary with all the HID elements
-    connected.
+    connected by hidraw folder.
 
     Returns
     -------
@@ -157,3 +172,23 @@ def location_ID_device() -> tuple[Path, int, int]:
     location = get_location(device_info)
     location_path = path_to_device(location)
     return location_path, vid, pid
+
+
+def check_compatibility() -> str:
+    devices = list_devices()
+    # if there is no mysticlight keyboard, here is
+    # the first exit, inside find_device
+    device_info = find_device(devices)
+    vid, pid = get_vid_pid(device_info)
+    if (vid, pid) in TESTED_DEVICES:
+        x = "Go ahead! Tested and Compatible! Have FUN!"
+    elif (vid, pid) in POTENTIALLY_COMPATIBLE:
+        x = "Probably compatible, please let me know if it works!!"
+    else:
+        x = ("It might not work, try it under your own responsibility, ",)
+        "if it works... LET ME KNOW ASAP! OMFG!!"
+    return x
+
+
+# ---------------check compatibility function------ for shape vid pic----#
+print(check_compatibility())

@@ -76,3 +76,7 @@ def turn_on_permissions() -> None:
         install_permissions()
     except (OSError, ValueError, subprocess.CalledProcessError) as error:
         raise click.ClickException(str(error)) from error
+
+
+
+    
