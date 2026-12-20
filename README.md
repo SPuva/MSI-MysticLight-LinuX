@@ -37,7 +37,7 @@ git clone https://github.com/SPuva/MSI-MysticLight-LinuX.git
 ```bash
 cd MSI-MysticLight-LinuX
 ```
-If you do not have installed uv yet, do it now:
+If you haven't installed uv yet, do it now:
 Official uv installation guide: [uv official](https://docs.astral.sh/uv/getting-started/installation/)
 
 Synchronize the uv environment to download all the necessary dependencies.
@@ -63,7 +63,7 @@ mysticlight setup
 
 ## Basic Usage
 
-The subcommand to use the program is "on", followed by the chosen colours and later the optional flags.
+The subcommand to use the program is "on", followed by the chosen colours and the optional flags.
 
 ```bash
 mysticlight on blue pink yellow magenta blue red green -s 1 -l 5 -b 10
@@ -106,7 +106,7 @@ At the moment, the list of colours includes:
 - Pink
 - off
 
-You can add more colours in the file "colours.py". Simply add a name follower by their hexadecimal RGB values to the COLORS dictionary.
+You can add more colours in the file "colours.py". Simply add a name followed by its hexadecimal RGB values to the COLORS dictionary.
 
 You can use "off" to turn off the RGB lights.
 
