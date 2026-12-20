@@ -3,7 +3,7 @@
 from rgb_keyboard_project.colours import color_list_rgb
 from rgb_keyboard_project.controller import keyboard_set
 from rgb_keyboard_project.locate_device import location_ID_device, check_compatibility
-from rgb_keyboard_project.permissions import turn_on_permissions
+from rgb_keyboard_project.permissions import turn_on_permissions, turn_off_permissions
 from rgb_keyboard_project.protocol_message import create_message
 
 # -------------------Variables to check the program-------------#
@@ -47,6 +47,10 @@ def install_permissions() -> None:
     program"""
     loc, vid, pid = location_ID_device()
     turn_on_permissions(loc, vid, pid)
+
+def uninstall_permissions() -> None:
+    """Deletes the permissions file for the MysticLight keyboard"""
+    turn_off_permissions()    
 
 
 def check_compatible() -> None:

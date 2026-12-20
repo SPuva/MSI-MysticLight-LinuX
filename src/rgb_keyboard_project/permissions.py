@@ -60,3 +60,11 @@ def turn_on_permissions(loc: str, vid: int, pid: int) -> None:
 
     if not check_permissions(loc):
         raise PermissionError("Unable to obtain device permissions.")
+
+
+def turn_off_permissions() -> None:
+    if not RULE_PATH.is_file():
+        return
+    subprocess.run(["sudo", "rm", str(RULE_PATH)], check=True)
+    subprocess.run(["sudo", "udevadm", "control", "--reload-rules"], check=True)
+    

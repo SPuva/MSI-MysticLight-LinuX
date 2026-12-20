@@ -11,7 +11,12 @@ from rgb_keyboard_project.protocol_message import (
     MAX_MODE,
     MAX_SPEED,
 )
-from rgb_keyboard_project.rgb_keyboard import install_permissions, msi_keyboard, check_compatible
+from rgb_keyboard_project.rgb_keyboard import (
+    install_permissions, 
+    msi_keyboard, 
+    check_compatible, 
+    uninstall_permissions
+    )
 
 
 
@@ -56,7 +61,7 @@ def cmd_group():
 )
 def app(colours: tuple[str, ...], brightness: int, lightmode: int, speed: int) -> None:
     """Choose your parameters! Cool colours! Nice Speed! and Enjoy the view!!
-    Usage: msirgb blue pink yellow green... Up to 7 colours!"""
+    Usage: mysticlight blue pink yellow green... Up to 7 colours!"""
     if len(colours) > MAX_COLOURS:
         raise click.BadParameter(f"The maximum number of colours is {MAX_COLOURS}.")
     try:
@@ -86,6 +91,18 @@ def check_level_compatibility() -> None:
     try:
         check_compatible()
     except ValueError as error:
+        raise click.ClickException(str(error)) from error
+
+
+@cmd_group.command(name="uninstall")  
+@click.confirmation_option(prompt="Delete rule so the program does not require sudo?")
+def uninstall_rule() -> None:
+    """Remove the MysticLight device rule """
+    try:
+        uninstall_permissions()
+        click.echo("Permission Rule removed")
+
+    except (OSError, ValueError, subprocess.CalledProcessError) as error:
         raise click.ClickException(str(error)) from error
 
         
