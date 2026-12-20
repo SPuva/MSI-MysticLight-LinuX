@@ -52,8 +52,8 @@ def check_permissions(device_path: str) -> bool:
 
 
 def turn_on_permissions(loc: str, vid: int, pid: int) -> None:
-    if check_permissions(loc):
-        return
+    #if check_permissions(loc):
+        #return
     rule = permission_rule(vid, pid)
     install_rule(rule)
     activate_rule(loc)
