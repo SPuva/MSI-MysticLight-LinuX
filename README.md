@@ -30,11 +30,11 @@ I am planning on adding more effects, including a random selection of colours.
 
 
 ```bash
-git clone https://github.com/SPuva/MSI-Mistic-Linux-RGB
+git clone https://github.com/SPuva/MSI-MysticLight-LinuX
 ```
 
 ```bash
-cd MSI-Mistic-Linux-RGB
+cd MSI-MysticLight-LinuX
 ```
 Synchronize the UV environment to download all the necessary dependencies.
 If you do not have installed UV yet. The program can still run by installed the necessary dependencies.
