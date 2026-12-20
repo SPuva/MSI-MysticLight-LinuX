@@ -4,22 +4,21 @@
 
 version 0.1.0
 
-Controller for MSI-MysticLight RGB keyboards for Linux. It has been tested in Ubuntu.
+Controller for MSI-MysticLight RGB keyboards for Linux. It has been tested on Ubuntu.
 
 It allows the user to program different effects with the LED lights that illuminate the keyboard, like with the proprietary software that is not available for Linux users.
 
 At the moment, there is only a CLI available, but I am planning on building a GUI.
 
+On my laptop the effect persists across shutdowns and operating system changes.
 
-The effects persist across reboots of the computer.
-
-No background processes running, direct communication with the keyboard controller through Linux HID.
+No background processes required. The program communicates directly with the keyboard controller through Linux HID.
 
 ## Features -> Flags [CLI] v.0.1.0
 
 | Feature | Flag | Effect | Default & Value Range | Example of Usage|
 |---------|-------|--------|-------|-----------|
-| Colours |        | Colours to illuminate the keyboard | No default: check the list of colours available | mysticlight on pink blue green red cyan white |
+| Colours |        | Colours to illuminate the keyboard | No default. Between 1 and 7 colours | mysticlight on pink blue green red cyan white |
 |Brightness | "--brightness" "-b" | Level of brightness of the LED lights | 10 Accepted value range(0-10)| mysticlight on blue green -b 8 |
 | Speed | "--speed" "-s" | Time in between colour changes | 1 (0-2) | mysticlight on cyan pink -s 1 |
 | Light effects | "--lightmode" "-l" | Patterns that the light changes follow | 5 (0-6) | mysticlight on white yellow green -l 3 |
@@ -38,8 +37,11 @@ git clone https://github.com/SPuva/MSI-MysticLight-LinuX.git
 ```bash
 cd MSI-MysticLight-LinuX
 ```
+If you do not have installed uv yet, do it now:
+Official uv installation guide: [uv official](https://docs.astral.sh/uv/getting-started/installation/)
+
 Synchronize the uv environment to download all the necessary dependencies.
-If you do not have installed uv yet. The program can still run by installed the necessary dependencies.
+
 ```bash
 uv sync
 ```
@@ -87,6 +89,8 @@ You can uninstall the permissions by running the following command:
 mysticlight uninstall
 ```
 
+This command removes the udev rule. Existing permissions might remain until the next reboot.
+
 ## Colours available
 
 At the moment, the list of colours includes:
@@ -100,8 +104,11 @@ At the moment, the list of colours includes:
 - Orange
 - Purple
 - Pink
+- off
 
-You can add more colours in the file "colours.py". Name plus its hexadecimal RGB form.
+You can add more colours in the file "colours.py". Simply add a name follower by their hexadecimal RGB values to the COLORS dictionary.
+
+You can use "off" to turn off the RGB lights.
 
 ## Lighting modes
 
@@ -120,27 +127,30 @@ With the flag --lightmode or -l you can choose between different lighting effect
 
 ## Compatibility
 
-The program should be compatible with all MysticLight RGB keyboards.
+This program was developed for MSI MysticLight RGB keyboards. Others using similar protocols might be compatible, but that has not been tested yet.
 
-It is been tested on Ubuntu for the USB ID: 1462:1563.
+Tested on Ubuntu, MysticLight controller (USB ID VID:PID 1462:1563).
 
-Before installing, you can run:
+Before configuring permissions, you can run the following command to check for potential compatibility.
 ```bash
 mysticlight compatibility
 ``` 
-To check if your keyboard RGB light is supported.
 
 
 
 ## Permissions
-Permissions requires sudo to be able to create an exception for the program. It creates a rule at
+Administrator privileges are required to create and activate a udev rule that allows the active local user to communicate with the RGB controller without needing sudo.
 > /etc/udev/rules.d/70-msi-mysticlight.rules
 
-Thus, it requires admin access to create and activate it.
+
 
 ```bash
 mysticlight setup
 ```
 
-Uninstalling the program removes the rule from the computer.
+## License
+
+This project is distributed under the [MIT Licence](LICENSE)
+
+
 
