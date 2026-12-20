@@ -191,4 +191,4 @@ def check_compatibility() -> str:
 
 
 # ---------------check compatibility function------ for shape vid pic----#
-print(check_compatibility())
+# print(check_compatibility())

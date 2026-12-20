@@ -11,7 +11,8 @@ from rgb_keyboard_project.protocol_message import (
     MAX_MODE,
     MAX_SPEED,
 )
-from rgb_keyboard_project.rgb_keyboard import install_permissions, msi_keyboard
+from rgb_keyboard_project.rgb_keyboard import install_permissions, msi_keyboard, check_compatible
+
 
 
 @click.group()
@@ -76,6 +77,19 @@ def turn_on_permissions() -> None:
         install_permissions()
     except (OSError, ValueError, subprocess.CalledProcessError) as error:
         raise click.ClickException(str(error)) from error
+
+@cmd_group.command(name="compatibility")
+def check_level_compatibility() -> None:
+    """Check if your keyboard if compatible, maybe compatible
+    or if you should proceed with caution during the installation
+    or even avoid trying!"""
+    try:
+        check_compatible()
+    except ValueError as error:
+        raise click.ClickException(str(error)) from error
+
+        
+    
 
 
 
