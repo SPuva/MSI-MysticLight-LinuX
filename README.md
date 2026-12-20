@@ -4,14 +4,16 @@
 
 version 0.1.0
 
-Controller for MSI-MysticLight RGB keyboards for Linux. It is been tested in Ubuntu.
+Controller for MSI-MysticLight RGB keyboards for Linux. It has been tested in Ubuntu.
 
-It allows the user to program different effects with the LED lights that illuminate the keyboard, like with the proprietary software that is not available for LINUX users.
+It allows the user to program different effects with the LED lights that illuminate the keyboard, like with the proprietary software that is not available for Linux users.
 
 At the moment, there is only a CLI available, but I am planning on building a GUI.
 
 
-The effects persist after booting the computer.
+The effects persist across reboots of the computer.
+
+No background processes running, direct communication with the keyboard controller through Linux HID.
 
 ## Features -> Flags [CLI] v.0.1.0
 
@@ -42,6 +44,11 @@ If you do not have installed UV yet. The program can still run by installed the 
 uv sync
 ```
 
+Activate the environment
+```bash
+source .venv/bin/activate
+```
+
 Check if your keyboard firmware if compatible with the program.
 ```bash
 mysticlight compatibility
@@ -52,6 +59,14 @@ Install the necessary permissions. You might need sudo in this step.
 mysticlight setup
 ```
 
+## Basic Usage
+
+The argument to use the program is "on", the followed by the chosen colours and later the optional flags.
+
+```bash
+mysticlight on blue pink yellow magenta blue red green -s 1 -l 5 -b 10
+```
+
 ## Uninstall
 
 You can uninstall the permissions by running the following command:
@@ -60,6 +75,25 @@ You can uninstall the permissions by running the following command:
 mysticlight uninstall
 ```
 
+## Colours available
 
+At the moment, the list of colours include:
+- Red
+- Green
+- Blue
+- Yellow
+- Magenta
+- Cyan
+- White
+- Orange
+- Purple
+- Pink
+
+You can add more colours in the file "colours.py". Name plus their hexadecimal RGB form.
+
+
+### Compatibility
+
+It is been tested in Ubuntu for the USD ID: 1462:1563.
 
 
