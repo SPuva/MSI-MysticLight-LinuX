@@ -32,14 +32,14 @@ I am planning on adding more effects, including a random selection of colours.
 
 
 ```bash
-git clone https://github.com/SPuva/MSI-MysticLight-LinuX
+git clone https://github.com/SPuva/MSI-MysticLight-LinuX.git
 ```
 
 ```bash
 cd MSI-MysticLight-LinuX
 ```
-Synchronize the UV environment to download all the necessary dependencies.
-If you do not have installed UV yet. The program can still run by installed the necessary dependencies.
+Synchronize the uv environment to download all the necessary dependencies.
+If you do not have installed uv yet. The program can still run by installed the necessary dependencies.
 ```bash
 uv sync
 ```
@@ -49,7 +49,7 @@ Activate the environment
 source .venv/bin/activate
 ```
 
-Check if your keyboard firmware if compatible with the program.
+Check whether your keyboard firmware is potentially compatible with the program.
 ```bash
 mysticlight compatibility
 ```
@@ -61,10 +61,22 @@ mysticlight setup
 
 ## Basic Usage
 
-The argument to use the program is "on", the followed by the chosen colours and later the optional flags.
+The subcommand to use the program is "on", followed by the chosen colours and later the optional flags.
 
 ```bash
 mysticlight on blue pink yellow magenta blue red green -s 1 -l 5 -b 10
+```
+
+#### Help!
+
+Basic info about the app:
+
+```bash
+mysticlight --help
+```
+Information about general usage of the app:
+```bash 
+mysticlight on --help
 ```
 
 ## Uninstall
@@ -77,7 +89,7 @@ mysticlight uninstall
 
 ## Colours available
 
-At the moment, the list of colours include:
+At the moment, the list of colours includes:
 - Red
 - Green
 - Blue
@@ -89,7 +101,7 @@ At the moment, the list of colours include:
 - Purple
 - Pink
 
-You can add more colours in the file "colours.py". Name plus their hexadecimal RGB form.
+You can add more colours in the file "colours.py". Name plus its hexadecimal RGB form.
 
 ## Lighting modes
 
@@ -106,8 +118,29 @@ With the flag --lightmode or -l you can choose between different lighting effect
  6 | Smooth Cycle |
 
 
-### Compatibility
+## Compatibility
 
-It is been tested in Ubuntu for the USD ID: 1462:1563.
+The program should be compatible with all MysticLight RGB keyboards.
 
+It is been tested on Ubuntu for the USB ID: 1462:1563.
+
+Before installing, you can run:
+```bash
+mysticlight compatibility
+``` 
+To check if your keyboard RGB light is supported.
+
+
+
+## Permissions
+Permissions requires sudo to be able to create an exception for the program. It creates a rule at
+> /etc/udev/rules.d/70-msi-mysticlight.rules
+
+Thus, it requires admin access to create and activate it.
+
+```bash
+mysticlight setup
+```
+
+Uninstalling the program removes the rule from the computer.
 
