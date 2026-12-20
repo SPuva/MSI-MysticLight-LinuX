@@ -185,8 +185,8 @@ def check_compatibility() -> str:
     elif (vid, pid) in POTENTIALLY_COMPATIBLE:
         x = "Probably compatible, please let me know if it works!!"
     else:
-        x = ("It might not work, try it under your own responsibility, ",)
-        "if it works... LET ME KNOW ASAP! OMFG!!"
+        x = ("It might not work, try it under your own responsibility, "
+        "if it works... LET ME KNOW ASAP! OMFG!!")
     return x
 
 
