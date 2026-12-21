@@ -12,7 +12,7 @@ HIDIOCSFEATURE_64 = 0xC0404806
 ## 0xC0404806 send 64 byte HID feature report in Linux
 def keyboard_set(device_path: Path, report: bytearray) -> None:
     """Connects to the RGB keyboard and sends it a message to create cool
-    light Christmas keyboaard effects!!!
+    light Christmas keyboard effects!!!
     Parameters
     ----------
     device_path (Path): Home address of the keyboard hardware.

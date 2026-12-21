@@ -1,4 +1,5 @@
-"""Translates a colour into its hexadecimal form"""
+"""Translates a colour into its hexadecimal form and creates a lis
+that will be sent to the firmware."""
 
 import random
 
@@ -45,9 +46,9 @@ def colour_to_rgb(colour: str) -> bytes:
     ----------
     color (str): name of the color.
 
-    Returnsfrom pathlib import Path
-    --------
-    rgb (str): color in hex.
+    Returns
+    -------
+    rgb (str): color in hex in bytes.
     """
     colour = colour.lower()
     if colour in COLORS:
@@ -80,7 +81,7 @@ def color_list_rgb(color_list: list[str]) -> list[bytes]:
 
     Returns
     -------
-    color_byte_list (list[bytes]): list of colours inRGB byte form
+    color_byte_list (list[bytes]): list of colours in RGB byte form
     """
     color_byte_list = []
     for color in color_list:

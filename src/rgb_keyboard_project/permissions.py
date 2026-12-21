@@ -1,3 +1,6 @@
+"""This file has the functionality of giving permissions to the local user
+to run the program without sude and also to delete those permission."""
+
 import os
 import subprocess
 from pathlib import Path
