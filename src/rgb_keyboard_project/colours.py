@@ -2,43 +2,10 @@
 that will be sent to the firmware."""
 
 import random
-from rgb_keyboard_project.constants import MAX_COLOURS
+from rgb_keyboard_project.constants import MAX_COLOURS, COLORS, HEX_NUMS
 
 
-# -------------------Variables------------------------------------#
-COLORS = {
-    "red": "FF0000",
-    "green": "00FF00",
-    "blue": "0000FF",
-    "yellow": "FFFF00",
-    "magenta": "FF00FF",
-    "cyan": "00FFFF",
-    "white": "FFFFFF",
-    "orange": "FF8000",
-    "purple": "800080",
-    "pink": "FF69B4",
-    "off": "000000",
-}
 
-HEX_NUMS = [
-    "0",
-    "1",
-    "2",
-    "3",
-    "4",
-    "5",
-    "6",
-    "7",
-    "8",
-    "9",
-    "A",
-    "B",
-    "C",
-    "D",
-    "E",
-    "F",
-]
-# -------------------------------------------------------------------#
 
 
 def colour_to_rgb(colour: str) -> bytes:

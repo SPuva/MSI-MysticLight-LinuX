@@ -3,9 +3,8 @@
 import fcntl
 from pathlib import Path
 
-# -------------Variables---------------------------------------#
-HIDIOCSFEATURE_64 = 0xC0404806
-# -------------------------------------------------------------#
+from rgb_keyboard_project.constants import HIDIOCSFEATURE_64
+
 
 
 # r+b -> reading and writing binary mode
