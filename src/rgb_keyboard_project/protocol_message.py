@@ -1,11 +1,7 @@
 """Build the message that will be sent to the firmware"""
 
 # ------------------------- Variables-------------------------#
-MAX_SPEED = 2
-MAX_BRIGHTNESS = 10
-MAX_COLOURS = 7
-MAX_MODE = 6
-REPORT_SIZE = 64
+from rgb_keyboard_project.constants import MAX_SPEED, MAX_BRIGHTNESS, MAX_COLOURS, MAX_MODE, REPORT_SIZE
 # -------------------------------------------------------------#
 
 

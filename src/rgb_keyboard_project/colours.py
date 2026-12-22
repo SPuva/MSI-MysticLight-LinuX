@@ -2,6 +2,8 @@
 that will be sent to the firmware."""
 
 import random
+from rgb_keyboard_project.constants import MAX_COLOURS
+
 
 # -------------------Variables------------------------------------#
 COLORS = {
@@ -103,7 +105,7 @@ def random_colour_list(n_colours: int) -> list[bytes]:
     colour_byte_list (list[bytes]): list containing the colours in hex form expressed
     in binary.
     """
-    if n_colours > 7:
+    if n_colours > MAX_COLOURS or n_colours < 1:
         raise ValueError("The maximum amount of colors is 7")
     colour_byte_list = []
     for _ in range(n_colours):
