@@ -101,7 +101,7 @@ mysticlight on --help
 Information about the random version of the app:
 ```bash
 mysticlight random --help
-``
+```
 
 ## Uninstall
 
