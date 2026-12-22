@@ -22,7 +22,7 @@ No background processes required. The program communicates directly with the key
 |------------------|----------------|
 |Choose your own colours! | Generates Random colours |
 | subargument: on   | subargument: random |
-| Up to 7 colours from the preprogrammed colour list | 7 totally generated colours, incluiding many that are not on the list |
+| Up to 7 colours from the preprogrammed colour list | 7 randomly generated colours, incluiding many that are not on the list |
 | mysticlight on pink blue red magenta | mysticlight random 5 |
 
 ### Flag list
