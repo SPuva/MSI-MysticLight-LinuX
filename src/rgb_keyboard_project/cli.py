@@ -5,11 +5,11 @@ import subprocess
 import click
 
 from rgb_keyboard_project.constants import (
+    COLORS,
     MAX_BRIGHTNESS,
     MAX_COLOURS,
     MAX_MODE,
     MAX_SPEED,
-    COLORS
 )
 from rgb_keyboard_project.rgb_keyboard import (
     check_compatible,

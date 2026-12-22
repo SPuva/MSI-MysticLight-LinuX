@@ -2,10 +2,8 @@
 that will be sent to the firmware."""
 
 import random
-from rgb_keyboard_project.constants import MAX_COLOURS, COLORS, HEX_NUMS
 
-
-
+from rgb_keyboard_project.constants import COLORS, HEX_NUMS, MAX_COLOURS
 
 
 def colour_to_rgb(colour: str) -> bytes:

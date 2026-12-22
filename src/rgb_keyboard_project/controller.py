@@ -8,7 +8,6 @@ HIDIOCSFEATURE_64 = 0xC0404806
 # -------------------------------------------------------------#
 
 
-
 # r+b -> reading and writing binary mode
 ## 0xC0404806 send 64 byte HID feature report in Linux
 def keyboard_set(device_path: Path, report: bytearray) -> None:
