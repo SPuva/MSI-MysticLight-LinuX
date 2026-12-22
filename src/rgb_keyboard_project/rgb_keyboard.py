@@ -1,6 +1,6 @@
 """Connects all the subfiles to run the program"""
 
-from rgb_keyboard_project.colours import color_list_rgb
+from rgb_keyboard_project.colours import color_list_rgb, random_colour_list
 from rgb_keyboard_project.controller import keyboard_set
 from rgb_keyboard_project.locate_device import check_compatibility, location_ID_device
 from rgb_keyboard_project.permissions import turn_off_permissions, turn_on_permissions
@@ -61,6 +61,25 @@ def check_compatible() -> None:
     Prints the level of compatibility to the screen to let the user know.
     """
     print(check_compatibility())
+
+
+def random_colours(n_colors:int, lightining_mode:int, speed:int, brightness:int) -> None:
+    """Connects to the MSI keyboard and adapts the set up for the current
+        session based on the parameters added by the user.
+        Parameters
+        ----------
+        n_colors (int): number of colours that will used.
+        lighting_mode (int): Style of colours changing
+        speed (int): Time it takes to change colour
+        brightness (int): intensity of the LED lights
+        """
+
+    color_bytes = random_colour_list(n_colors)
+    loc_path, vid, pid = location_ID_device()
+    message = create_message(lighting_mode, speed, brightness, color_bytes)
+
+    keyboard_set(loc_path, message)
+
 
 
 # ------------------------------ CODE TESTING -------------------------#

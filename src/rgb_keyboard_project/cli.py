@@ -104,3 +104,51 @@ def uninstall_rule() -> None:
 
     except (OSError, ValueError, subprocess.CalledProcessError) as error:
         raise click.ClickException(str(error)) from error
+
+
+
+@cmd_group.command(name="on")
+@click.option(
+    "--brightness",
+    "-b",
+    help="Level of brightness",
+    type=click.IntRange(0, MAX_BRIGHTNESS),
+    default=10,
+    show_default=True,
+)
+@click.option(
+    "--lightmode",
+    "-l",
+    type=click.IntRange(0, MAX_MODE),
+    help="Lighting mode: 0=off, 1=static, 2=breathing, "
+    "3=flash, 4=double flash, 5=cycle, 6=smooth cycle.",
+    default=5,
+    show_default=True,
+)
+@click.option(
+    "--speed",
+    "-s",
+    type=click.IntRange(0, MAX_SPEED),
+    default=1,
+    help="Speed at which the colour changes",
+    show_default=True,
+)
+@click.argument(
+    "random",
+    nargs=-1,
+    required=True,
+    type=click.Choice(list(COLORS), case_sensitive=False),
+)
+def app(random: int, brightness: int, lightmode: int, speed: int) -> None:
+    """Choose your parameters! Cool colours! Nice Speed! and Enjoy the view!!
+    Usage: mysticlight blue pink yellow green... Up to 7 colours!"""
+    if len(colours) > MAX_COLOURS:
+        raise click.BadParameter(f"The maximum number of colours is {MAX_COLOURS}.")
+    try:
+        msi_keyboard(colours, lightmode, speed, brightness)
+    except PermissionError as error:
+        raise click.ClickException(
+            "Permission denied run 'mysticlight setup' first."
+        ) from error
+    except ValueError as error:
+        raise click.ClickException(str(error)) from error
