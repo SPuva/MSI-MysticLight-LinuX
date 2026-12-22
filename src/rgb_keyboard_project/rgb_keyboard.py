@@ -73,7 +73,6 @@ def random_colours(n_colors:int, lighting_mode:int, speed:int, brightness:int) -
         speed (int): Time it takes to change colour
         brightness (int): intensity of the LED lights
         """
-    print("here")
     color_bytes = random_colour_list(n_colors)
     loc_path, vid, pid = location_ID_device()
     message = create_message(lighting_mode, speed, brightness, color_bytes)

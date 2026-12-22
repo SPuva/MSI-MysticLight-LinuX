@@ -141,8 +141,8 @@ def uninstall_rule() -> None:
     type=click.IntRange(1,MAX_COLOURS),
 )
 def rand_colours(n_colours: int, brightness: int, lightmode: int, speed: int) -> None:
-    """Choose your parameters! Cool colours! Nice Speed! and Enjoy the view!!
-    Usage: mysticlight blue pink yellow green... Up to 7 colours!"""
+    """Choose your parameters! Do not worry about the colours, choose a number, and
+    random colours will be generated!!"""
     if n_colours> MAX_COLOURS:
         raise click.BadParameter(f"The maximum number of colours is {MAX_COLOURS}.")
     try:
