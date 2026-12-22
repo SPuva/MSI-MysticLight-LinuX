@@ -5,7 +5,6 @@ from rgb_keyboard_project.controller import keyboard_set
 from rgb_keyboard_project.locate_device import check_compatibility, location_ID_device
 from rgb_keyboard_project.permissions import turn_off_permissions, turn_on_permissions
 from rgb_keyboard_project.protocol_message import create_message
---------#
 
 
 def msi_keyboard(
