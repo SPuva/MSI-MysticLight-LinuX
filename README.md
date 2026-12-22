@@ -2,7 +2,7 @@
 
 ## Introduction
 
-version 0.1.1
+version 0.2.0
 
 Controller for MSI-MysticLight RGB keyboards for Linux. It has been tested on Ubuntu.
 
