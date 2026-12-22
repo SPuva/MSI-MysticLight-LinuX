@@ -16,7 +16,7 @@ No background processes required. The program communicates directly with the key
 
 ## Features -> Flags [CLI] v.0.1.0
 
-There are two main usage versions!
+### Standard vs Random
 
 | Standard version | Random version|
 |------------------|----------------|
@@ -24,6 +24,8 @@ There are two main usage versions!
 | subargument: on   | subargument: random |
 | Up to 7 colours from the preprogrammed colour list | 7 totally generated colours, incluiding many that are not on the list |
 | mysticlight on pink blue red magenta | mysticlight random 5 |
+
+### Flag list
 
 | Feature | Flag | Effect | Default & Value Range | Example of Usage|
 |---------|-------|--------|-------|-----------|
@@ -33,7 +35,7 @@ There are two main usage versions!
 | Light effects | "--lightmode" "-l" | Patterns that the light changes follow | 5 (0-6) | mysticlight on white yellow green -l 3 |
 
 
-I am planning on adding more effects, including a random selection of colours.
+All flags are available for both versions. The main difference is that on requires a list with colour names, and random just a number.
 
 
 ## Installation
@@ -74,9 +76,15 @@ mysticlight setup
 
 The subcommand to use the program is "on", followed by the chosen colours and the optional flags.
 
+Standard version:
 ```bash
 mysticlight on blue pink yellow magenta blue red green -s 1 -l 5 -b 10
 ```
+
+Random version:
+```bash
+mysticlight random 7 -s 0 -l 4 -b 9
+``
 
 #### Help!
 
@@ -89,6 +97,11 @@ Information about general usage of the app:
 ```bash 
 mysticlight on --help
 ```
+
+Information about the random version of the app:
+```bash
+mysticlight random --help
+``
 
 ## Uninstall
 
@@ -118,6 +131,8 @@ At the moment, the list of colours includes:
 You can add more colours in the file "colours.py". Simply add a name followed by its hexadecimal RGB values to the COLORS dictionary.
 
 You can use "off" to turn off the RGB lights.
+
+You can also just use random and a number.
 
 ## Lighting modes
 
