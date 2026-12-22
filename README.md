@@ -2,7 +2,7 @@
 
 ## Introduction
 
-version 0.1.0
+version 0.1.1
 
 Controller for MSI-MysticLight RGB keyboards for Linux. It has been tested on Ubuntu.
 
@@ -15,6 +15,15 @@ On my laptop the effect persists across shutdowns and operating system changes.
 No background processes required. The program communicates directly with the keyboard controller through Linux HID.
 
 ## Features -> Flags [CLI] v.0.1.0
+
+There are two main usage versions!
+
+| Standard version | Random version|
+|------------------|----------------|
+|Choose your own colours! | Generates Random colours |
+| subargument: on   | subargument: random |
+| Up to 7 colours from the preprogrammed colour list | 7 totally generated colours, incluiding many that are not on the list |
+| mysticlight on pink blue red magenta | mysticlight random 5 |
 
 | Feature | Flag | Effect | Default & Value Range | Example of Usage|
 |---------|-------|--------|-------|-----------|
