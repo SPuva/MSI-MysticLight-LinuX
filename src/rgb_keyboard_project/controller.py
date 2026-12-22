@@ -3,7 +3,9 @@
 import fcntl
 from pathlib import Path
 
-from rgb_keyboard_project.constants import HIDIOCSFEATURE_64
+# -------------Variables---------------------------------------#
+HIDIOCSFEATURE_64 = 0xC0404806
+# -------------------------------------------------------------#
 
 
 
