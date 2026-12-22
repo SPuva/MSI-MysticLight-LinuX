@@ -84,7 +84,7 @@ mysticlight on blue pink yellow magenta blue red green -s 1 -l 5 -b 10
 Random version:
 ```bash
 mysticlight random 7 -s 0 -l 4 -b 9
-``
+```
 
 #### Help!
 
