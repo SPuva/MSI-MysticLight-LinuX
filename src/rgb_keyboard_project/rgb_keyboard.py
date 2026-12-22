@@ -5,21 +5,7 @@ from rgb_keyboard_project.controller import keyboard_set
 from rgb_keyboard_project.locate_device import check_compatibility, location_ID_device
 from rgb_keyboard_project.permissions import turn_off_permissions, turn_on_permissions
 from rgb_keyboard_project.protocol_message import create_message
-
-# -------------------Variables to check the program-------------#
-color1 = "white"
-color2 = "blue"
-color3 = "pink"
-color4 = "green"
-
-colors = (color1, color2, color3, color4)
-
-speed = 1
-lighting_mode = 5
-brightness = 8
-
-
-# --------------------------------------------------------------#
+--------#
 
 
 def msi_keyboard(
@@ -82,10 +68,3 @@ def random_colours(
     keyboard_set(loc_path, message)
 
 
-# ------------------------------ CODE TESTING -------------------------#
-def main() -> None:
-    msi_keyboard(colors, lighting_mode, speed, brightness)
-
-
-if __name__ == "__main__":
-    main()
