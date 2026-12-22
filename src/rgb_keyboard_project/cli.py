@@ -16,6 +16,7 @@ from rgb_keyboard_project.rgb_keyboard import (
     install_permissions,
     msi_keyboard,
     uninstall_permissions,
+    random_colours
 )
 
 
@@ -107,7 +108,7 @@ def uninstall_rule() -> None:
 
 
 
-@cmd_group.command(name="on")
+@cmd_group.command(name="random")
 @click.option(
     "--brightness",
     "-b",
@@ -134,18 +135,18 @@ def uninstall_rule() -> None:
     show_default=True,
 )
 @click.argument(
-    "random",
-    nargs=-1,
+    "n_colours",
+    help= "Number of random colours",
     required=True,
-    type=click.Choice(list(COLORS), case_sensitive=False),
+    type=click.IntRange(1,MAX_COLOURS),
 )
-def app(random: int, brightness: int, lightmode: int, speed: int) -> None:
+def rand_colours(n_colours: int, brightness: int, lightmode: int, speed: int) -> None:
     """Choose your parameters! Cool colours! Nice Speed! and Enjoy the view!!
     Usage: mysticlight blue pink yellow green... Up to 7 colours!"""
-    if len(colours) > MAX_COLOURS:
+    if n_colours> MAX_COLOURS:
         raise click.BadParameter(f"The maximum number of colours is {MAX_COLOURS}.")
     try:
-        msi_keyboard(colours, lightmode, speed, brightness)
+        random_colours(n_colours, lightmode, speed, brightness)
     except PermissionError as error:
         raise click.ClickException(
             "Permission denied run 'mysticlight setup' first."
