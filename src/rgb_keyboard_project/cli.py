@@ -15,8 +15,8 @@ from rgb_keyboard_project.rgb_keyboard import (
     check_compatible,
     install_permissions,
     msi_keyboard,
+    random_colours,
     uninstall_permissions,
-    random_colours
 )
 
 
@@ -107,7 +107,6 @@ def uninstall_rule() -> None:
         raise click.ClickException(str(error)) from error
 
 
-
 @cmd_group.command(name="random")
 @click.option(
     "--brightness",
@@ -136,14 +135,14 @@ def uninstall_rule() -> None:
 )
 @click.argument(
     "n_colours",
-    help= "Number of random colours",
+    help="Number of random colours",
     required=True,
-    type=click.IntRange(1,MAX_COLOURS),
+    type=click.IntRange(1, MAX_COLOURS),
 )
 def rand_colours(n_colours: int, brightness: int, lightmode: int, speed: int) -> None:
     """Choose your parameters! Do not worry about the colours, choose a number, and
     random colours will be generated!!"""
-    if n_colours> MAX_COLOURS:
+    if n_colours > MAX_COLOURS:
         raise click.BadParameter(f"The maximum number of colours is {MAX_COLOURS}.")
     try:
         random_colours(n_colours, lightmode, speed, brightness)

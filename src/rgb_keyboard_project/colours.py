@@ -91,13 +91,13 @@ def color_list_rgb(color_list: list[str]) -> list[bytes]:
     return color_byte_list
 
 
-def random_colour_list(n_colours:int) -> list[bytes]:
+def random_colour_list(n_colours: int) -> list[bytes]:
     """This function creates a list of random colours expressed in their
     hexadecimal form in bytes.
     Paramters
     ---------
     n_colours (int): desired number of colours
-    
+
     Returns
     -------
     colour_byte_list (list[bytes]): list containing the colours in hex form expressed
@@ -109,5 +109,4 @@ def random_colour_list(n_colours:int) -> list[bytes]:
     for _ in range(n_colours):
         color = random_colour()
         colour_byte_list.append(color)
-    return colour_byte_list    
-
+    return colour_byte_list

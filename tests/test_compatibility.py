@@ -4,7 +4,6 @@ import pytest
 
 from rgb_keyboard_project import locate_device
 
-
 TESTED = "Go ahead! Tested and Compatible! Have FUN!"
 POTENTIAL = "Probably compatible, please let me know if it works!!"
 UNKNOWN = (
@@ -26,7 +25,6 @@ def controller(vid, pid):
     [
         # Tested controller
         (0x1462, 0x1563, TESTED),
-
         # Potentially compatible controllers
         (0x1462, 0x1601, POTENTIAL),
         (0x1462, 0x1603, POTENTIAL),
@@ -35,17 +33,13 @@ def controller(vid, pid):
         (0x1462, 0x1564, POTENTIAL),
         (0x1462, 0x1570, POTENTIAL),
         (0x1462, 0x1572, POTENTIAL),
-
         # Unknown MSI controller
         (0x1462, 0x9999, UNKNOWN),
-
         # Different manufacturer
         (0x1234, 0x1563, UNKNOWN),
         (0x1234, 0x1601, UNKNOWN),
-
         # Swapped VID and PID
         (0x1563, 0x1462, UNKNOWN),
-
         # Boundary values
         (0x0000, 0x0000, UNKNOWN),
         (0xFFFF, 0xFFFF, UNKNOWN),
