@@ -128,7 +128,7 @@ At the moment, the list of colours includes:
 - Pink
 - off
 
-You can add more colours in the file "colours.py". Simply add a name followed by its hexadecimal RGB values to the COLORS dictionary.
+You can add more colours in the file "constants.py". Simply add a name followed by its hexadecimal RGB values to the COLORS dictionary.
 
 You can use "off" to turn off the RGB lights.
 
