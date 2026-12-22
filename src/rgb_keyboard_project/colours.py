@@ -89,3 +89,14 @@ def color_list_rgb(color_list: list[str]) -> list[bytes]:
         color_byte_list.append(color_byte)
 
     return color_byte_list
+
+
+def random_colour_list(n_colours:int) -> list[bytes]:
+    if n_colours > 7:
+        raise ValueError("The maximum amount of colors is 7")
+    colour_byte_list = []
+    for color in range(n_colours):
+        color = random_colour()
+        colour_byte_list.append(color)
+    return colour_byte_list    
+
