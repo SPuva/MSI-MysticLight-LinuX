@@ -15,6 +15,11 @@ dependencies = [
 rgb-keyboard-project = "rgb_keyboard_project:main"
 mysticlight = "rgb_keyboard_project.cli:cmd_group"
 
+[project.optional-dependencies]
+gui = [
+    "pyside6-essentials>=6.12.1",
+]
+
 [build-system]
 requires = ["uv_build>=0.14.0,<0.15.0"]
 build-backend = "uv_build"
