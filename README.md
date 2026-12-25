@@ -177,4 +177,7 @@ mysticlight setup
 This project is distributed under the [MIT Licence](LICENSE)
 
 
+[![Hits](https://hits.sh/github.com/SPuva/MSI-MysticLight-LinuX.svg)](https://hits.sh/github.com/SPuva/MSI-MysticLight-LinuX/)
+
+
 
