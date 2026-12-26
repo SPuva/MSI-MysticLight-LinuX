@@ -14,7 +14,7 @@ from rgb_keyboard_project.constants import (
 from rgb_keyboard_project.rgb_keyboard import (
     check_compatible,
     install_permissions,
-    msi_keyboard,
+    colors_known,
     random_colours,
     uninstall_permissions,
 )
@@ -65,7 +65,7 @@ def app(colours: tuple[str, ...], brightness: int, lightmode: int, speed: int) -
     if len(colours) > MAX_COLOURS:
         raise click.BadParameter(f"The maximum number of colours is {MAX_COLOURS}.")
     try:
-        msi_keyboard(colours, lightmode, speed, brightness)
+        colors_known(colours, lightmode, speed, brightness)
     except PermissionError as error:
         raise click.ClickException(
             "Permission denied run 'mysticlight setup' first."

@@ -7,7 +7,7 @@ from rgb_keyboard_project.permissions import turn_off_permissions, turn_on_permi
 from rgb_keyboard_project.protocol_message import create_message
 
 
-def msi_keyboard(
+def colors_known(
     colors: list[str], lighting_mode: int, speed: int, brightness: int
 ) -> None:
     """Connects to the MSI keyboard and adapts the set up for the current
@@ -25,6 +25,28 @@ def msi_keyboard(
     message = create_message(lighting_mode, speed, brightness, color_bytes)
 
     keyboard_set(loc_path, message)
+
+
+def random_colours(
+    n_colors: int, lighting_mode: int, speed: int, brightness: int
+) -> None:
+    """Connects to the MSI keyboard and adapts the set up for the current
+    session based on the parameters added by the user.
+    Parameters
+    ----------
+    n_colors (int): number of colours that will used.
+    lighting_mode (int): Style of colours changing
+    speed (int): Time it takes to change colour
+    brightness (int): intensity of the LED lights
+    """
+    color_bytes = random_colour_list(n_colors)
+    loc_path, vid, pid = location_ID_device()
+    message = create_message(lighting_mode, speed, brightness, color_bytes)
+
+    keyboard_set(loc_path, message)
+
+
+def msi_keyboard()
 
 
 def install_permissions() -> None:
@@ -48,20 +70,3 @@ def check_compatible() -> None:
     print(check_compatibility())
 
 
-def random_colours(
-    n_colors: int, lighting_mode: int, speed: int, brightness: int
-) -> None:
-    """Connects to the MSI keyboard and adapts the set up for the current
-    session based on the parameters added by the user.
-    Parameters
-    ----------
-    n_colors (int): number of colours that will used.
-    lighting_mode (int): Style of colours changing
-    speed (int): Time it takes to change colour
-    brightness (int): intensity of the LED lights
-    """
-    color_bytes = random_colour_list(n_colors)
-    loc_path, vid, pid = location_ID_device()
-    message = create_message(lighting_mode, speed, brightness, color_bytes)
-
-    keyboard_set(loc_path, message)
