@@ -47,7 +47,7 @@ def msi_keyboard(color_bytes:list[bytes],
     session based on the parameters added by the user.
     Parameters
     ----------
-    n_colors (int): number of colours that will used.
+    color_bytes (list[bytes]): list of colours in binary form.
     lighting_mode (int): Style of colours changing
     speed (int): Time it takes to change colour
     brightness (int): intensity of the LED lights
