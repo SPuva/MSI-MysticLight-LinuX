@@ -13,8 +13,8 @@ from rgb_keyboard_project.constants import (
 )
 from rgb_keyboard_project.rgb_keyboard import (
     check_compatible,
-    install_permissions,
     colors_known,
+    install_permissions,
     random_colours,
     uninstall_permissions,
 )

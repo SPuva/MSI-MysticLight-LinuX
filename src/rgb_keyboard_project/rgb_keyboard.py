@@ -22,7 +22,6 @@ def colors_known(
 
     color_bytes = color_list_rgb(colors)
     msi_keyboard(color_bytes, lighting_mode, speed, brightness)
-    
 
 
 def random_colours(
@@ -41,8 +40,9 @@ def random_colours(
     msi_keyboard(color_bytes, lighting_mode, speed, brightness)
 
 
-def msi_keyboard(color_bytes:list[bytes], 
-                 lighting_mode:int, speed:int, brightness:int) ->None:
+def msi_keyboard(
+    color_bytes: list[bytes], lighting_mode: int, speed: int, brightness: int
+) -> None:
     """Connects to the MSI keyboard and adapts the set up for the current
     session based on the parameters added by the user.
     Parameters
@@ -77,5 +77,3 @@ def check_compatible() -> None:
     Prints the level of compatibility to the screen to let the user know.
     """
     print(check_compatibility())
-
-
