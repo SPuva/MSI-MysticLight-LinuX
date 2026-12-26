@@ -1,7 +1,7 @@
 [project]
 name = "rgb-keyboard-project"
 version = "0.2.0"
-description = "Add your description here"
+description = "Lightweight MSI MysticLight RGB controller for Linux"
 readme = "README.md"
 authors = [
     { name = "S", email = "sara.porta.etssam@student.uva.nl" }
@@ -12,7 +12,6 @@ dependencies = [
 ]
 
 [project.scripts]
-rgb-keyboard-project = "rgb_keyboard_project:main"
 mysticlight = "rgb_keyboard_project.cli:cmd_group"
 
 [project.optional-dependencies]
