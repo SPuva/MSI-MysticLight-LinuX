@@ -50,10 +50,14 @@ def create_message(
     count = 6
     for colour in colours:
         if not isinstance(colour, bytes):
-            raise TypeError("Something is fishy here... What's up with the colour bytes?")
+            raise TypeError(
+                "Something is fishy here... What's up with the colour bytes?"
+            )
         if len(colour) != 3:
-            raise ValueError("WTF did you do on the COLOURS dictionary! RGB hex no padding")
-        
+            raise ValueError(
+                "WTF did you do on the COLOURS dictionary! RGB hex no padding"
+            )
+
         report[count : count + 3] = colour
         count += 3
 

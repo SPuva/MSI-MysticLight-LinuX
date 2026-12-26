@@ -65,5 +65,3 @@ def random_colours(
     message = create_message(lighting_mode, speed, brightness, color_bytes)
 
     keyboard_set(loc_path, message)
-
-
