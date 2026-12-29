@@ -52,7 +52,7 @@ def msi_keyboard(
     speed (int): Time it takes to change colour
     brightness (int): intensity of the LED lights
     """
-    loc_path, vid, pid = location_ID_device()
+    loc_path, _, _ = location_ID_device()
     message = create_message(lighting_mode, speed, brightness, color_bytes)
 
     keyboard_set(loc_path, message)
